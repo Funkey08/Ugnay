@@ -1,7 +1,136 @@
 rules_version = '2';
-// Placeholder: deny everything until the real rules land (see the security rules commit).
+
+// Ugnay security rules.
+// - The public reads only published directory records, the source registry and build totals.
+// - Reviewers (custom claim reviewer: true) read everything and may write team work only:
+//   verified claims, flag status changes, match decisions and merge log entries.
+// - Directory records (providers, organizations, resources) are written only by the pipeline,
+//   which uses privileged emulator access and is not subject to these rules.
+// - Feedback is anonymous and create-only, with a fixed shape.
 service cloud.firestore {
   match /databases/{database}/documents {
+
+    function isReviewer() {
+      return request.auth != null && request.auth.token.reviewer == true;
+    }
+
+    function isPublished() {
+      return resource.data.record.published == true;
+    }
+
+    function onlyChanges(keys) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys);
+    }
+
+    function boolOrNull(v) {
+      return v == null || v is bool;
+    }
+
+    // ------------------------------------------------------------------ public directory
+    match /providers/{id} {
+      allow read: if isPublished() || isReviewer();
+      allow write: if false;
+    }
+
+    match /organizations/{id} {
+      allow read: if isPublished() || isReviewer();
+      allow write: if false;
+    }
+
+    match /resources/{id} {
+      allow read: if isPublished() || isReviewer();
+      allow write: if false;
+    }
+
+    // The source registry is also public in the repository (config/sources.yaml).
+    match /sources/{id} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Build totals shown on the About page.
+    match /meta/{id} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // ------------------------------------------------------------------ anonymous feedback
+    match /feedback/{id} {
+      allow create: if request.resource.data.keys().hasAll(['entityId', 'listingWorked', 'spokeMyLanguage', 'createdAt'])
+        && request.resource.data.keys().hasOnly(['entityId', 'listingWorked', 'spokeMyLanguage', 'createdAt'])
+        && request.resource.data.entityId is string
+        && request.resource.data.entityId.matches('^[a-z]_[0-9a-f]{6,40}$')
+        && boolOrNull(request.resource.data.listingWorked)
+        && boolOrNull(request.resource.data.spokeMyLanguage)
+        && !(request.resource.data.listingWorked == null && request.resource.data.spokeMyLanguage == null)
+        && request.resource.data.createdAt == request.time;
+      allow read: if isReviewer();
+      allow update, delete: if false;
+    }
+
+    // ------------------------------------------------------------------ team work
+    // A verified fact recorded by a reviewer. The pipeline applies it on the next build.
+    match /claims/{id} {
+      allow read: if isReviewer();
+      allow create: if isReviewer()
+        && request.resource.data.sourceId == 'team'
+        && request.resource.data.evidence == 'verified'
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.active == true
+        && request.resource.data.entityType in ['provider', 'organization', 'resource']
+        && request.resource.data.entityId is string
+        && request.resource.data.field in ['languages', 'locations', 'contact.phones', 'contact.emails', 'contact.website',
+                                           'contact.bookingUrl', 'profession', 'acceptingNewClients', 'onlineOnly',
+                                           'formats', 'record.published', 'record.reviewerNotes'];
+      // Withdrawing a team claim: only the active flag and bookkeeping may change.
+      allow update: if isReviewer()
+        && resource.data.sourceId == 'team'
+        && onlyChanges(['active', 'withdrawnBy', 'withdrawnAt', 'withdrawnReason']);
+      allow delete: if false;
+    }
+
+    match /flags/{id} {
+      allow read: if isReviewer();
+      allow update: if isReviewer()
+        && onlyChanges(['status', 'resolvedBy', 'resolvedAt', 'note', 'updatedAt'])
+        && request.resource.data.status in ['open', 'resolved', 'wont_fix']
+        && request.resource.data.resolvedBy in [null, request.auth.uid];
+      allow create, delete: if false;
+    }
+
+    match /matchCandidates/{id} {
+      allow read: if isReviewer();
+      allow update: if isReviewer()
+        && onlyChanges(['status', 'decidedBy', 'decidedAt', 'note'])
+        && request.resource.data.status in ['open', 'merged', 'different']
+        && request.resource.data.decidedBy == request.auth.uid;
+      allow create, delete: if false;
+    }
+
+    match /mergeLog/{id} {
+      allow read: if isReviewer();
+      allow create: if isReviewer()
+        && request.resource.data.by == request.auth.uid
+        && request.resource.data.action in ['merge', 'different', 'undo'];
+      allow update, delete: if false;
+    }
+
+    match /sourceRecords/{id} {
+      allow read: if isReviewer();
+      allow write: if false;
+    }
+
+    match /xref/{id} {
+      allow read: if isReviewer();
+      allow write: if false;
+    }
+
+    match /pipelineRuns/{id} {
+      allow read: if isReviewer();
+      allow write: if false;
+    }
+
+    // Everything else is closed.
     match /{document=**} {
       allow read, write: if false;
     }
