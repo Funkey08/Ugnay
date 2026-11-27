@@ -205,6 +205,7 @@ export function prettyPhone(e164: string): string {
     const d = m[1];
     if (d.startsWith("9") && d.length === 10) return `+63 ${d.slice(0, 3)} ${d.slice(3, 6)} ${d.slice(6)}`;
     if (d.startsWith("2") && d.length === 9) return `+63 2 ${d.slice(1, 5)} ${d.slice(5)}`;
+    if (d.startsWith("2") && d.length === 8) return `+63 2 ${d.slice(1, 4)} ${d.slice(4)}`; // older 7-digit Metro Manila numbers
     return `+63 ${d}`;
   }
   const us = e164.match(/^\+1(\d{3})(\d{3})(\d{4})$/);

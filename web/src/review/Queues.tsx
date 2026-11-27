@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { collection, doc, getDoc, getDocs, limit, orderBy, query, where } from "firebase/firestore";
 import { db } from "../firebase";
-import type { EntityType, Organization, Provider } from "../types";
+import type { EntityType, Organization, Provider, Resource } from "../types";
 import { FILTER_LANGUAGES, FLAG_LABELS, INFORMATIONAL_FLAGS, label, sourceName } from "../vocab";
 import { placeLine } from "../lib/locations";
 import { prettyPhone, telHref } from "../components/common";
@@ -144,22 +144,26 @@ export interface CandidateDoc {
   decidedAt?: string | null;
 }
 
-type Entity = Provider | Organization;
+type Entity = Provider | Organization | Resource;
 
 function rowsFor(e: Entity | null, type: EntityType): [string, string][] {
   if (!e) return [];
   const p = e as Provider;
   const o = e as Organization;
+  const r = e as unknown as Resource;
+  const contact = "contact" in e && e.contact ? e.contact : { phones: [] as string[], emails: [] as string[], website: null as string | null };
+  const kind = type === "provider" ? label("professions", p.profession, "en") : type === "organization" ? label("org_kinds", o.kind, "en") : r.kind;
   const rows: [string, string][] = [
     ["Name", e.displayName],
-    [type === "provider" ? "Profession" : "Kind", type === "provider" ? label("professions", p.profession, "en") : label("org_kinds", o.kind, "en")],
+    [type === "provider" ? "Profession" : "Kind", kind],
   ];
+  if (type === "resource") rows.push(["Channels", (r.channels ?? []).map((c) => `${c.type}: ${c.value}`).join(", ")]);
   if (type === "provider") rows.push(["Credentials", p.credentials.join(", ")], ["Memberships", p.membership.map((m) => `${m.body} ${m.tier ?? ""}`).join("; ")]);
   rows.push(
     ["Places", e.locations.map((l) => [l.label, l.street, placeLine(l)].filter(Boolean).join(", ")).join(" | ")],
-    ["Phones", e.contact.phones.map(prettyPhone).join(", ")],
-    ["Emails", e.contact.emails.join(", ")],
-    ["Website", e.contact.website ?? ""],
+    ["Phones", contact.phones.map(prettyPhone).join(", ")],
+    ["Emails", contact.emails.join(", ")],
+    ["Website", contact.website ?? ""],
     ["Languages", e.languages.map((l) => `${l.label} (${l.evidence})`).join(", ")],
     ["Sources", e.record.sourceIds.map(sourceName).join(", ")],
     ["Source pages", (e.sourceProfileUrls ?? []).map((s) => s.url).join(" ")],

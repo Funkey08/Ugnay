@@ -27,11 +27,13 @@ export function Resources() {
       <WithData>
         {(data) => {
           const byName = (a: Resource, b: Resource) => a.sortName.localeCompare(b.sortName);
-          // Team-verified lines first (988, 911, NCMH), then everything else.
+          // 988 first, then 911, then other team-verified lines, then everything else.
+          const priority = (r: Resource) =>
+            r.channels.some((c) => c.value === "988") ? 0 : r.channels.some((c) => c.value === "911") ? 1 : r.verifiedAt ? 2 : 3;
           const crisis = (country: string) =>
             data.resources
               .filter((r) => r.kind === "crisis_line" && (r.country ?? "") === country)
-              .sort((a, b) => Number(!!b.verifiedAt) - Number(!!a.verifiedAt) || byName(a, b));
+              .sort((a, b) => priority(a) - priority(b) || byName(a, b));
           const groups = data.resources.filter((r) => r.kind !== "crisis_line").sort(byName);
           const other = data.resources.filter((r) => r.kind === "crisis_line" && !["US", "PH"].includes(r.country ?? "")).sort(byName);
           return (
