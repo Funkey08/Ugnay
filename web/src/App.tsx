@@ -9,6 +9,8 @@ import { ProviderPage, OrganizationPage, ResourcePage } from "./pages/Profiles";
 import { Resources } from "./pages/Resources";
 import { Crisis } from "./pages/Crisis";
 import { About } from "./pages/About";
+import { Guide } from "./pages/Guide";
+import { Navigator } from "./pages/Navigator";
 import { NotFound } from "./pages/NotFound";
 
 
@@ -97,6 +99,7 @@ export default function App() {
           <Routes>
             <Route element={<Layout />}>
               <Route index element={<Home />} />
+              <Route path="guide" element={<Guide />} />
               <Route path="browse" element={<Browse />} />
               <Route path="p/:id" element={<ProviderPage />} />
               <Route path="o/:id" element={<OrganizationPage />} />
@@ -104,6 +107,7 @@ export default function App() {
               <Route path="resources" element={<Resources />} />
               <Route path="crisis" element={<Crisis />} />
               <Route path="about" element={<About />} />
+              <Route path="talk-to-a-person" element={<Navigator />} />
               <Route path="*" element={<NotFound />} />
             </Route>
           </Routes>

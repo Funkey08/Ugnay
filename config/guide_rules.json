@@ -1,0 +1,68 @@
+{
+  "_about": "Rules for the 'Help me choose' guide. Clinicians and the team should review every path. The web app reads this file directly (web/src/lib/guide.ts). Conditions: {q, in: [...]} matches when the answer (or any of a multi answer) is in the list; {q, includes: x} matches when a multi answer includes x; {all: [...]}, {any: [...]}. Actions accumulate in order.",
+  "version": 1,
+  "questions": [
+    {"id": "safety", "type": "single", "required": true, "options": ["yes", "not_sure", "no"]},
+    {"id": "who", "type": "single", "required": true, "options": ["me", "child", "adult", "family_ph"]},
+    {"id": "language", "type": "multi", "required": false, "options": "languages", "extra": ["english_ok"]},
+    {"id": "concerns", "type": "multi", "required": false,
+     "options": ["stress", "sadness", "anxiety", "family", "loneliness", "grief", "trauma", "substance_use", "psychosis", "talk"]},
+    {"id": "help", "type": "single", "required": true, "options": ["talk", "medication", "both", "not_sure"]},
+    {"id": "where", "type": "where", "required": true, "options": ["online", "in_person", "either"]},
+    {"id": "budget", "type": "single", "required": true, "options": ["free_low", "moderate", "any"]},
+    {"id": "when", "type": "single", "required": false, "options": ["evenings", "weekends", "any"]}
+  ],
+  "safety": {
+    "yes": "crisis_page",
+    "not_sure": "crisis_box_then_continue",
+    "no": "continue"
+  },
+  "talkProfessions": ["psychologist", "licensed_therapist", "counselor", "guidance_counselor", "social_worker", "psychotherapist"],
+  "rules": [
+    {
+      "id": "medication",
+      "when": {"any": [{"q": "help", "in": ["medication", "both"]}, {"q": "concerns", "includes": "psychosis"}]},
+      "then": {"recommend": ["psychiatrist"], "reason": "medication"}
+    },
+    {
+      "id": "both_talk",
+      "when": {"q": "help", "in": ["both"]},
+      "then": {"recommend": ["psychologist", "licensed_therapist"], "reason": "both"}
+    },
+    {
+      "id": "talk_only",
+      "when": {"all": [{"q": "help", "in": ["talk"]}, {"not": {"q": "concerns", "includes": "psychosis"}}]},
+      "then": {"recommend": ["psychologist", "licensed_therapist", "counselor", "guidance_counselor", "social_worker", "psychotherapist"], "reason": "talk"}
+    },
+    {
+      "id": "talk_with_psychosis",
+      "when": {"all": [{"q": "help", "in": ["talk"]}, {"q": "concerns", "includes": "psychosis"}]},
+      "then": {"recommend": ["psychologist", "licensed_therapist"], "reason": "talk"}
+    },
+    {
+      "id": "not_sure",
+      "when": {"q": "help", "in": ["not_sure"]},
+      "then": {"recommend": ["psychologist"], "reason": "not_sure"}
+    },
+    {
+      "id": "child",
+      "when": {"q": "who", "in": ["child"]},
+      "then": {"populations": ["children", "adolescents"], "specialtiesWhenRecommended": {"psychiatrist": ["child_adolescent_psychiatry"]}, "reason": "child"}
+    },
+    {
+      "id": "free_talk",
+      "when": {"all": [{"q": "concerns", "includes": "talk"}, {"q": "budget", "in": ["free_low"]}]},
+      "then": {"includeTypes": ["support_group", "org"], "reason": "free_talk"}
+    },
+    {
+      "id": "substance",
+      "when": {"q": "concerns", "includes": "substance_use"},
+      "then": {"includeTypes": ["org"], "services": ["drug_rehabilitation"], "reason": "substance"}
+    },
+    {
+      "id": "family_ph",
+      "when": {"q": "who", "in": ["family_ph"]},
+      "then": {"country": "PH", "mode": "in_person", "showResources": ["ph-ncmh"], "reason": "family_ph"}
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "_about": "Feature flags for the web app. Off means the feature collects nothing.",
+  "navigatorRequests": false
+}
