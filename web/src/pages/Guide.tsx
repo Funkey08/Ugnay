@@ -1,4 +1,9 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
+import {
+  ArrowLeft, ArrowRight, CalendarClock, Check, Headset, HeartHandshake, Languages, LifeBuoy, MapPin, MessageSquareText,
+  MessagesSquare, Phone, RotateCcw, Search, ShieldCheck, Users, Wallet,
+} from "lucide-react";
+import { Icon, PROFESSION_ICONS, type LucideIcon } from "../components/icons";
 import { Link, useNavigate } from "react-router-dom";
 import { useI18n, type Key } from "../i18n";
 import { WithData } from "../components/common";
@@ -11,6 +16,17 @@ import { FILTER_LANGUAGES, label, professionAbout } from "../vocab";
 
 const QUESTIONS: Question[] = RULES.questions;
 
+const QUESTION_ICONS: Record<string, LucideIcon> = {
+  safety: ShieldCheck,
+  who: Users,
+  language: Languages,
+  concerns: HeartHandshake,
+  help: MessagesSquare,
+  where: MapPin,
+  budget: Wallet,
+  when: CalendarClock,
+};
+
 function CrisisBox() {
   const { t } = useI18n();
   return (
@@ -21,12 +37,15 @@ function CrisisBox() {
       <p>{t("crisis.strip")}</p>
       <div className="crisis-buttons">
         <a className="btn btn-crisis" href="tel:988">
+          <Icon as={Phone} size={18} />
           {t("crisis.call988")}
         </a>
         <a className="btn btn-crisis" href="sms:988">
+          <Icon as={MessageSquareText} size={18} />
           {t("crisis.text988")}
         </a>
         <a className="btn btn-crisis-outline" href="tel:911">
+          <Icon as={Phone} size={18} />
           {t("crisis.call911")}
         </a>
         <Link to="/crisis">{t("crisis.more")}</Link>
@@ -48,6 +67,12 @@ function GuideInner({ data }: { data: DirectoryData }) {
   const [showCrisisBox, setShowCrisisBox] = useState(false);
   const [error, setError] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
+  // Questions slide in from the right going forward and from the left going back.
+  const prevStep = useRef(0);
+  const dir = step >= prevStep.current ? "forward" : "backward";
+  useEffect(() => {
+    prevStep.current = step;
+  }, [step]);
   const groupName = useId();
   const total = QUESTIONS.length;
   const done = step >= total;
@@ -99,17 +124,26 @@ function GuideInner({ data }: { data: DirectoryData }) {
   if (done && outcome && filters) {
     const supportGroups = outcome.includeTypes.includes("support_group");
     return (
-      <div className="page guide">
+      <div className="page guide guide-done">
+        <div className="guide-step forward">
+        <span className="q-icon" aria-hidden="true">
+          <Icon as={HeartHandshake} size={26} />
+        </span>
         <h1 ref={headingRef} tabIndex={-1}>
           {t("guide.result.title")}
         </h1>
         <div className="guide-result">
           {outcome.professions.length > 0 && (
-            <ul className="plain-list">
+            <ul className="suggest-list">
               {outcome.professions.map((p) => (
-                <li key={p}>
-                  <strong>{label("professions", p, lang)}</strong>
-                  {professionAbout(p, lang) && <>: {professionAbout(p, lang)}</>}
+                <li key={p} className="suggest">
+                  <span className="suggest-icon" aria-hidden="true">
+                    <Icon as={PROFESSION_ICONS[p] ?? Users} size={20} />
+                  </span>
+                  <span>
+                    <strong>{label("professions", p, lang)}</strong>
+                    {professionAbout(p, lang) && <>: {professionAbout(p, lang)}</>}
+                  </span>
                 </li>
               ))}
             </ul>
@@ -128,9 +162,12 @@ function GuideInner({ data }: { data: DirectoryData }) {
           </p>
           <div className="guide-actions">
             <Link className="btn btn-primary big" to={`/browse?${filtersToParams(filters).toString()}`}>
+              <Icon as={Search} size={20} />
               {t("guide.result.see")}
+              <Icon as={ArrowRight} size={20} />
             </Link>
             <button type="button" className="btn btn-secondary" onClick={() => setStep(total - 1)}>
+              <Icon as={ArrowLeft} size={18} />
               {t("common.back")}
             </button>
             <button
@@ -142,13 +179,21 @@ function GuideInner({ data }: { data: DirectoryData }) {
                 setStep(0);
               }}
             >
+              <Icon as={RotateCcw} size={18} />
               {t("guide.result.restart")}
             </button>
           </div>
-          <p className="crisis-reminder">{t("guide.result.crisis")}</p>
-          <p>
-            <Link to="/talk-to-a-person">{t("guide.talkToPerson")}</Link>
+          <p className="crisis-reminder">
+            <Icon as={LifeBuoy} size={18} />
+            <span>{t("guide.result.crisis")}</span>
           </p>
+          <p className="guide-exit">
+            <Link to="/talk-to-a-person">
+              <Icon as={Headset} size={16} />
+              {t("guide.talkToPerson")}
+            </Link>
+          </p>
+        </div>
         </div>
       </div>
     );
@@ -177,16 +222,25 @@ function GuideInner({ data }: { data: DirectoryData }) {
 
   return (
     <div className="page guide">
-      <p className="progress" aria-live="polite">
-        {t("guide.progress", { n: step + 1, total })}
-      </p>
-      <progress max={total} value={step + 1} aria-hidden="true" />
+      <div className="guide-progress">
+        <p className="progress" aria-live="polite">
+          {t("guide.progress", { n: step + 1, total })}
+        </p>
+        <div className="progress-track" aria-hidden="true">
+          <span className="progress-fill" style={{ width: `${((step + 1) / total) * 100}%` }} />
+        </div>
+      </div>
       <form
+        key={step}
+        className={`guide-step ${dir}`}
         onSubmit={(e) => {
           e.preventDefault();
           next();
         }}
       >
+        <span className="q-icon" aria-hidden="true">
+          <Icon as={QUESTION_ICONS[q.id] ?? MessagesSquare} size={26} />
+        </span>
         <fieldset className="guide-q" aria-describedby={help ? `${groupName}-help` : undefined}>
           <legend>
             <h1 ref={headingRef} tabIndex={-1}>
@@ -202,6 +256,7 @@ function GuideInner({ data }: { data: DirectoryData }) {
             {[...options, ...extra].map((opt) =>
               multi ? (
                 <button key={opt} type="button" className="chip-toggle big" aria-pressed={isOn(opt)} onClick={() => toggleMulti(opt)}>
+                  <Icon as={Check} size={16} className="chip-check" />
                   {optLabel(opt)}
                 </button>
               ) : (
@@ -238,17 +293,25 @@ function GuideInner({ data }: { data: DirectoryData }) {
         <div className="guide-actions">
           {step > 0 && (
             <button type="button" className="btn btn-secondary" onClick={back}>
+              <Icon as={ArrowLeft} size={18} />
               {t("common.back")}
             </button>
           )}
           <button type="submit" className="btn btn-primary">
             {q.id === "safety" && showCrisisBox ? t("common.continue") : !q.required && !value ? t("common.skip") : t("common.next")}
+            <Icon as={ArrowRight} size={18} />
           </button>
         </div>
       </form>
       <p className="guide-exit">
-        <Link to="/browse">{t("guide.exit")}</Link>
-        <Link to="/talk-to-a-person">{t("guide.talkToPerson")}</Link>
+        <Link to="/browse">
+          <Icon as={Search} size={16} />
+          {t("guide.exit")}
+        </Link>
+        <Link to="/talk-to-a-person">
+          <Icon as={Headset} size={16} />
+          {t("guide.talkToPerson")}
+        </Link>
       </p>
       <p className="help">{t("guide.nothingSaved")}</p>
     </div>

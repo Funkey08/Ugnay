@@ -11,6 +11,12 @@ import { placeLine } from "../lib/locations";
 import { formatSlot, nextSlot, visitorZone } from "../lib/time";
 import { RATE_DATE } from "../lib/money";
 import { label, languageLabel, professionAbout, sourceName, sourceUrl } from "../vocab";
+import {
+  ArrowLeft, Award, BadgeCheck, Building2, CalendarCheck, Clock, ExternalLink, FileText, Globe, Info, Languages, LifeBuoy,
+  Mail, MapPin, MessageSquareText, MessagesSquare, Phone, Share2, ShieldAlert, UserRound, Users, Video, Wallet,
+} from "lucide-react";
+import { Icon, ORG_ICONS, type LucideIcon } from "../components/icons";
+import { Avatar } from "../components/ResultCard";
 
 // ----------------------------------------------------------------------------- shared pieces
 function BackLink() {
@@ -27,11 +33,29 @@ function BackLink() {
           }
         }}
       >
+        <Icon as={ArrowLeft} size={16} />
         {t("profile.back")}
       </Link>
     </p>
   );
 }
+
+const FIELD_ICONS: Record<string, LucideIcon> = {
+  languages: Languages,
+  "contact.phones": Phone,
+  "contact.emails": Mail,
+  "contact.website": Globe,
+  locations: MapPin,
+  cost: Wallet,
+  availability: Clock,
+  profession: UserRound,
+  specialties: UserRound,
+  membership: Award,
+  affiliations: Building2,
+  licenses: BadgeCheck,
+  services: Building2,
+  channels: LifeBuoy,
+};
 
 function Section({ id, title, field, entity, children, languages }: {
   id?: string;
@@ -41,9 +65,10 @@ function Section({ id, title, field, entity, children, languages }: {
   children: ReactNode;
   languages?: boolean;
 }) {
+  const I = FIELD_ICONS[field] ?? Info;
   return (
     <section className="profile-section" id={id} aria-label={title}>
-      <FieldHeading title={title}>
+      <FieldHeading title={title} icon={I}>
         <Provenance field={field} title={title} prov={entity.provenance ?? {}} profileUrls={entity.sourceProfileUrls ?? []} languages={languages ? entity.languages : undefined} />
       </FieldHeading>
       {children}
@@ -67,12 +92,18 @@ function ListingStatus({ entity }: { entity: Provider | Organization | Resource 
   if (entity.record.isPlaceholder) {
     return (
       <p className="status-box status-sample">
-        <Badge kind="sample">{t("card.sample")}</Badge> {t("profile.sample")}
+        <Icon as={Info} size={18} />
+        <span>{t("profile.sample")}</span>
       </p>
     );
   }
   if (entity.listing.consentStatus === "not_obtained") {
-    return <p className="status-box">{t("profile.unclaimed")}</p>;
+    return (
+      <p className="status-box">
+        <Icon as={Info} size={18} />
+        <span>{t("profile.unclaimed")}</span>
+      </p>
+    );
   }
   return null;
 }
@@ -86,6 +117,7 @@ function ContactButtons({ contact }: { contact: Contact }) {
       {contact.bookingUrl && (
         <li>
           <a className="btn btn-primary" href={contact.bookingUrl} target="_blank" rel="noreferrer noopener">
+            <Icon as={CalendarCheck} size={18} />
             {t("profile.book")}
           </a>
         </li>
@@ -93,6 +125,7 @@ function ContactButtons({ contact }: { contact: Contact }) {
       {contact.phones.map((p) => (
         <li key={p}>
           <a className="btn btn-secondary" href={telHref(p)}>
+            <Icon as={Phone} size={18} />
             {t("profile.call", { number: prettyPhone(p) })}
           </a>
         </li>
@@ -100,6 +133,7 @@ function ContactButtons({ contact }: { contact: Contact }) {
       {contact.emails.map((e) => (
         <li key={e}>
           <a className="btn btn-secondary" href={`mailto:${e}`}>
+            <Icon as={Mail} size={18} />
             {t("profile.email", { address: e })}
           </a>
         </li>
@@ -107,6 +141,7 @@ function ContactButtons({ contact }: { contact: Contact }) {
       {contact.website && (
         <li>
           <a className="btn btn-secondary" href={contact.website} target="_blank" rel="noreferrer noopener">
+            <Icon as={Globe} size={18} />
             {t("profile.website")}
           </a>
         </li>
@@ -114,6 +149,7 @@ function ContactButtons({ contact }: { contact: Contact }) {
       {contact.socials.map((s) => (
         <li key={s}>
           <a className="btn btn-secondary" href={s} target="_blank" rel="noreferrer noopener">
+            <Icon as={Share2} size={18} />
             {t("profile.social")}
           </a>
         </li>
@@ -165,8 +201,15 @@ function Sources({ entity }: { entity: Provider | Organization | Resource }) {
   const { t, locale } = useI18n();
   const ids = entity.record.sourceIds;
   return (
-    <section className="profile-section" id="sources" aria-labelledby="sources-title">
-      <h2 id="sources-title">{t("profile.sources")}</h2>
+    <section className="profile-section sources-section" id="sources" aria-labelledby="sources-title">
+      <div className="field-head">
+        <h2 id="sources-title" className="field-heading">
+          <span className="title-icon">
+            <Icon as={FileText} size={17} />
+          </span>
+          {t("profile.sources")}
+        </h2>
+      </div>
       <ul className="plain-list">
         {ids.map((sid) => {
           const urls = (entity.sourceProfileUrls ?? []).filter((u) => u.sourceId === sid).map((u) => u.url);
@@ -178,6 +221,7 @@ function Sources({ entity }: { entity: Provider | Organization | Resource }) {
                 ? urls.map((u) => (
                     <a key={u} className="src-link" href={u} target="_blank" rel="noreferrer noopener">
                       {u}
+                      <Icon as={ExternalLink} size={13} />
                     </a>
                   ))
                 : home && (
@@ -192,7 +236,10 @@ function Sources({ entity }: { entity: Provider | Organization | Resource }) {
       {entity.record.lastSourceUpdate && <p>{t("profile.lastUpdate", { date: formatDate(entity.record.lastSourceUpdate, locale) })}</p>}
       {entity.record.lastVerified && <p>{t("profile.lastVerified", { date: formatDate(entity.record.lastVerified, locale) })}</p>}
       <h3>{t("profile.consent")}</h3>
-      <p className="consent-note">{entity.listing.consentNote}</p>
+      <p className="consent-note">
+        <Icon as={ShieldAlert} size={16} />
+        <span>{entity.listing.consentNote}</span>
+      </p>
     </section>
   );
 }
@@ -207,18 +254,30 @@ function NotFoundListing() {
   );
 }
 
-function Header({ entity, subtitle }: { entity: Provider | Organization | Resource; subtitle: string }) {
+function Header({ entity, subtitle, icon, tone }: { entity: Provider | Organization | Resource; subtitle: string; icon?: LucideIcon; tone: "person" | "org" | "group" }) {
   const { t } = useI18n();
   const flags = entity.record.flags ?? [];
+  const place = "locations" in entity && entity.locations?.[0] ? placeLine(entity.locations[0]) : null;
   return (
     <>
       <BackLink />
-      <h1>{entity.displayName}</h1>
-      {subtitle && <p className="subtitle">{subtitle}</p>}
-      <p className="badges">
-        {entity.record.isPlaceholder && <Badge kind="sample">{t("card.sample")}</Badge>}
-        {flags.includes("LANGUAGE_UNVERIFIED") && <Badge kind="warn">{t("card.langUnverified")}</Badge>}
-      </p>
+      <div className="profile-hero">
+        <Avatar name={entity.displayName} tone={tone} icon={icon} size="lg" />
+        <div className="profile-hero-text">
+          <h1>{entity.displayName}</h1>
+          {subtitle && <p className="subtitle">{subtitle}</p>}
+          {place && (
+            <p className="hero-place">
+              <Icon as={MapPin} size={15} />
+              {place}
+            </p>
+          )}
+          <p className="badges">
+            {entity.record.isPlaceholder && <Badge kind="sample">{t("card.sample")}</Badge>}
+            {flags.includes("LANGUAGE_UNVERIFIED") && <Badge kind="warn">{t("card.langUnverified")}</Badge>}
+          </p>
+        </div>
+      </div>
       <ListingStatus entity={entity} />
     </>
   );
@@ -244,8 +303,13 @@ function ProviderView({ p, data }: { p: Provider; data: DirectoryData }) {
   const contactField = p.contact.phones.length ? "contact.phones" : p.contact.emails.length ? "contact.emails" : "contact.website";
   return (
     <div className="page profile">
-      <Header entity={p} subtitle={subtitle} />
-      {phLicensed && <p className="status-box status-license">{t("profile.phLicensed")}</p>}
+      <Header entity={p} subtitle={subtitle} tone="person" />
+      {phLicensed && (
+        <p className="status-box status-license">
+          <Icon as={ShieldAlert} size={18} />
+          <span>{t("profile.phLicensed")}</span>
+        </p>
+      )}
       <LanguagesSection entity={p} />
       <Section title={t("profile.contact")} field={contactField} entity={p}>
         <ContactButtons contact={p.contact} />
@@ -348,7 +412,12 @@ function OrganizationView({ o, data }: { o: Organization; data: DirectoryData })
   const contactField = o.contact.phones.length ? "contact.phones" : o.contact.emails.length ? "contact.emails" : "contact.website";
   return (
     <div className="page profile">
-      <Header entity={o} subtitle={[label("org_kinds", o.kind, lang), label("classification", o.classification, lang)].filter(Boolean).join(", ")} />
+      <Header
+        entity={o}
+        subtitle={[label("org_kinds", o.kind, lang), label("classification", o.classification, lang)].filter(Boolean).join(", ")}
+        tone="org"
+        icon={ORG_ICONS[o.kind ?? ""] ?? Building2}
+      />
       <LanguagesSection entity={o} />
       <Section title={t("profile.contact")} field={contactField} entity={o}>
         <ContactButtons contact={o.contact} />
@@ -402,7 +471,14 @@ function OrganizationView({ o, data }: { o: Organization; data: DirectoryData })
       <Hours entity={o} />
       {people.length > 0 && (
         <section className="profile-section">
-          <h2>{t("profile.people")}</h2>
+          <div className="field-head">
+            <h2 className="field-heading">
+              <span className="title-icon">
+                <Icon as={Users} size={17} />
+              </span>
+              {t("profile.people")}
+            </h2>
+          </div>
           <ul className="plain-list">
             {people.map((p) => (
               <li key={p.id}>
@@ -434,6 +510,14 @@ export function channelHref(c: Channel): string | null {
   }
 }
 
+const CHANNEL_ICONS: Record<Channel["type"], LucideIcon> = {
+  call: Phone,
+  text: MessageSquareText,
+  chat: MessagesSquare,
+  videophone: Video,
+  website: Globe,
+};
+
 export function ChannelList({ channels }: { channels: Channel[] }) {
   const { t, lang } = useI18n();
   return (
@@ -446,6 +530,7 @@ export function ChannelList({ channels }: { channels: Channel[] }) {
           <li key={i}>
             {href ? (
               <a className="btn btn-secondary" href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noreferrer noopener">
+                <Icon as={CHANNEL_ICONS[c.type] ?? Phone} size={17} />
                 {text}
               </a>
             ) : (
@@ -467,7 +552,7 @@ function ResourceView({ r }: { r: Resource }) {
   const { t, locale } = useI18n();
   return (
     <div className="page profile">
-      <Header entity={r} subtitle={r.kind === "support_group" ? t("card.supportGroup") : ""} />
+      <Header entity={r} subtitle={r.kind === "support_group" ? t("card.supportGroup") : ""} tone="group" icon={r.kind === "support_group" ? Users : LifeBuoy} />
       {r.description && <p className="lead">{r.description}</p>}
       {r.audience && (
         <p>

@@ -1,19 +1,35 @@
 import { Link } from "react-router-dom";
+import { BadgeCheck, LifeBuoy, UsersRound } from "lucide-react";
 import { useI18n } from "../i18n";
 import { formatDate, WithData } from "../components/common";
+import { FlagPH, FlagUS } from "../components/Brand";
+import { Icon } from "../components/icons";
 import { ChannelList } from "./Profiles";
 import type { Resource } from "../types";
 
-function ResourceCard({ r }: { r: Resource }) {
+function ResourceCard({ r, index }: { r: Resource; index: number }) {
   const { t, locale } = useI18n();
+  const group = r.kind !== "crisis_line";
   return (
-    <article className="card resource-card" aria-labelledby={`r-${r.id}`}>
-      <h3 id={`r-${r.id}`} className="card-title">
-        <Link to={`/r/${r.id}`}>{r.displayName}</Link>
-      </h3>
-      {r.description && <p>{r.description}</p>}
+    <article className="card resource-card" aria-labelledby={`r-${r.id}`} style={{ ["--i" as string]: Math.min(index, 12) }}>
+      <div className="card-top">
+        <span className={`avatar ${group ? "avatar-group" : "avatar-crisis"}`} aria-hidden="true">
+          <Icon as={group ? UsersRound : LifeBuoy} size={22} />
+        </span>
+        <div className="card-heading">
+          <h3 id={`r-${r.id}`} className="card-title">
+            <Link to={`/r/${r.id}`}>{r.displayName}</Link>
+          </h3>
+          {r.verifiedAt && (
+            <p className="card-kind verified-line">
+              <Icon as={BadgeCheck} size={15} />
+              {t("resources.verified", { date: formatDate(r.verifiedAt, locale) })}
+            </p>
+          )}
+        </div>
+      </div>
+      {r.description && <p className="resource-desc">{r.description}</p>}
       <ChannelList channels={r.channels} />
-      {r.verifiedAt && <p className="help">{t("resources.verified", { date: formatDate(r.verifiedAt, locale) })}</p>}
     </article>
   );
 }
@@ -22,8 +38,10 @@ export function Resources() {
   const { t } = useI18n();
   return (
     <div className="page resources">
-      <h1>{t("resources.title")}</h1>
-      <p className="lead">{t("resources.intro")}</p>
+      <header className="page-head">
+        <h1>{t("resources.title")}</h1>
+        <p className="lead">{t("resources.intro")}</p>
+      </header>
       <WithData>
         {(data) => {
           const byName = (a: Resource, b: Resource) => a.sortName.localeCompare(b.sortName);
@@ -38,34 +56,45 @@ export function Resources() {
           const other = data.resources.filter((r) => r.kind === "crisis_line" && !["US", "PH"].includes(r.country ?? "")).sort(byName);
           return (
             <>
-              <section aria-labelledby="res-us">
-                <h2 id="res-us">{t("resources.us")}</h2>
+              <section aria-labelledby="res-us" className="resource-section">
+                <h2 id="res-us" className="section-title">
+                  <FlagUS width={28} />
+                  <span>{t("resources.us")}</span>
+                </h2>
                 <ul className="card-list">
-                  {crisis("US").map((r) => (
+                  {crisis("US").map((r, i) => (
                     <li key={r.id}>
-                      <ResourceCard r={r} />
+                      <ResourceCard r={r} index={i} />
                     </li>
                   ))}
                 </ul>
               </section>
-              <section aria-labelledby="res-ph">
-                <h2 id="res-ph">{t("resources.ph")}</h2>
+              <section aria-labelledby="res-ph" className="resource-section">
+                <h2 id="res-ph" className="section-title">
+                  <FlagPH width={28} />
+                  <span>{t("resources.ph")}</span>
+                </h2>
                 <ul className="card-list">
-                  {[...crisis("PH"), ...other].map((r) => (
+                  {[...crisis("PH"), ...other].map((r, i) => (
                     <li key={r.id}>
-                      <ResourceCard r={r} />
+                      <ResourceCard r={r} index={i} />
                     </li>
                   ))}
                 </ul>
               </section>
               {groups.length > 0 && (
-                <section aria-labelledby="res-groups">
-                  <h2 id="res-groups">{t("resources.groups")}</h2>
+                <section aria-labelledby="res-groups" className="resource-section">
+                  <h2 id="res-groups" className="section-title">
+                    <span className="title-icon">
+                      <Icon as={UsersRound} size={18} />
+                    </span>
+                    <span>{t("resources.groups")}</span>
+                  </h2>
                   <p className="help">{t("guide.supportGroupAbout")}</p>
                   <ul className="card-list">
-                    {groups.map((r) => (
+                    {groups.map((r, i) => (
                       <li key={r.id}>
-                        <ResourceCard r={r} />
+                        <ResourceCard r={r} index={i} />
                       </li>
                     ))}
                   </ul>

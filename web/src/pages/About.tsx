@@ -1,39 +1,63 @@
-import { useI18n } from "../i18n";
+import { BookOpen, Database, FileText, FlaskConical, Handshake, Languages, Lock, Mail, ScrollText } from "lucide-react";
+import { useI18n, type Key } from "../i18n";
 import { useDirectory } from "../data/DataContext";
 import { formatDate } from "../components/common";
+import { LogoMark } from "../components/Brand";
+import { Icon, type LucideIcon } from "../components/icons";
 import { SOURCES } from "../vocab";
 
-const CORRECTIONS_EMAIL: string | undefined = import.meta.env.VITE_CORRECTIONS_EMAIL;
+// An empty value in .env counts as not set.
+const CORRECTIONS_EMAIL: string | undefined = import.meta.env.VITE_CORRECTIONS_EMAIL?.trim() || undefined;
 
 export function About() {
   const { t, locale } = useI18n();
   const state = useDirectory();
   const meta = state.status === "ready" ? state.data.meta : null;
-  const sections: [string, string][] = [
-    ["about.what.title", "about.what.body"],
-    ["about.how.title", "about.how.body"],
-    ["about.consent.title", "about.consent.body"],
-    ["about.samples.title", "about.samples.body"],
-    ["about.languages.title", "about.languages.body"],
-    ["about.licensing.title", "about.licensing.body"],
-    ["about.privacy.title", "about.privacy.body"],
+  const sections: [Key, Key, LucideIcon][] = [
+    ["about.what.title", "about.what.body", BookOpen],
+    ["about.how.title", "about.how.body", Database],
+    ["about.consent.title", "about.consent.body", Handshake],
+    ["about.samples.title", "about.samples.body", FlaskConical],
+    ["about.languages.title", "about.languages.body", Languages],
+    ["about.licensing.title", "about.licensing.body", ScrollText],
+    ["about.privacy.title", "about.privacy.body", Lock],
   ];
   const sources = Object.entries(SOURCES).filter(([, s]) => s.kind !== "internal");
   return (
     <div className="page about">
-      <h1>{t("about.title")}</h1>
-      {sections.map(([h, b]) => (
-        <section key={h}>
-          <h2>{t(h as never)}</h2>
-          <p>{t(b as never)}</p>
+      <header className="page-head about-head">
+        <LogoMark size={64} />
+        <h1>{t("about.title")}</h1>
+      </header>
+      <div className="about-grid">
+        {sections.map(([h, b, I]) => (
+          <section key={h} className="about-card">
+            <h2>
+              <span className="title-icon">
+                <Icon as={I} size={18} />
+              </span>
+              {t(h)}
+            </h2>
+            <p>{t(b)}</p>
+          </section>
+        ))}
+        <section className="about-card">
+          <h2>
+            <span className="title-icon">
+              <Icon as={Mail} size={18} />
+            </span>
+            {t("about.correct.title")}
+          </h2>
+          <p>{t("about.correct.body", { email: CORRECTIONS_EMAIL || t("about.correct.noEmail") })}</p>
         </section>
-      ))}
-      <section>
-        <h2>{t("about.correct.title")}</h2>
-        <p>{t("about.correct.body", { email: CORRECTIONS_EMAIL ?? t("about.correct.noEmail") })}</p>
-      </section>
-      <section>
-        <h2>{t("about.sources.title")}</h2>
+      </div>
+      <section className="about-sources">
+        <h2>
+          <span className="title-icon">
+            <Icon as={FileText} size={18} />
+          </span>
+          {t("about.sources.title")}
+        </h2>
         {meta && (
           <p>
             {t("about.totals", {
@@ -44,7 +68,7 @@ export function About() {
             })}
           </p>
         )}
-        <ul className="plain-list">
+        <ul className="source-list">
           {sources.map(([id, s]) => (
             <li key={id}>
               {s.url ? (
