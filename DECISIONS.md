@@ -40,3 +40,19 @@ One entry per non-obvious choice. Newest at the bottom. Format: date, decision, 
 ## 2026-11-27: Conservative front-end versions
 - **Decision:** React Router 7 and TypeScript 5.9, even though newer major versions exist.
 - **Reason:** Stable, well-known APIs for a prototype that others will extend.
+
+## 2026-11-27: Hotlines and support groups from MentalHealthPH become resources
+- **Decision:** Listings in MentalHealthPH's "crisis hotline" and "support group" categories are stored only as resources (not also as organizations).
+- **Reason:** One record per real-world thing. Resources have channels (call, text, website), which suits hotlines and groups better than the clinic fields.
+
+## 2026-11-27: Clinics and hospitals from psychiatrists' affiliations become organizations
+- **Decision:** Each clinic or hospital named in a PPA profile's affiliations becomes an organization draft, linked to the psychiatrist. Generic names ("Private Clinic", "Medical Arts Building") are skipped. Organizations known only from affiliations are published only if they have an address or phone. Their kind (clinic or hospital, guessed from the section heading) is stored as an inferred claim, so a directory's stated kind always wins.
+- **Reason:** It links people to places, catches many facilities the directories miss, and lets "Bayanihan General Hospital" from three sources become one record.
+
+## 2026-11-27: Matching rules
+- **Decision:** Providers auto-merge when (a) they share a phone or email and their names agree, (b) given names and surname are identical and the given name has two or more words, the middle initials agree, or a city, clinic or credential corroborates it, or (c) names are nearly identical and corroborated. A middle initial counts as compatible when it matches the other person's middle name, maiden surname, or second given name ("Maria C." for "Maria Clara"). Different professions (psychiatrist versus psychologist) never auto-merge. Everything scoring 0.80 or more otherwise goes to the review queue.
+- **Reason:** Filipino naming customs (maiden and married surnames, abbreviated second given names) make exact-name matching both too strict and too loose. Thresholds are in `pipeline/ugnay/match.py`.
+
+## 2026-11-27: Informational flags
+- **Decision:** MISSING_COORDINATES, LICENSED_ELSEWHERE, LICENSE_NOT_VERIFIED, SAMPLE_LISTING and UNCLAIMED_NO_CONSENT are computed and stored but hidden from the review console's default queue.
+- **Reason:** They apply to nearly every record (no geocoding yet; almost every provider is licensed in the Philippines), so they would bury the actionable flags.
