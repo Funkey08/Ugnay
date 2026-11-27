@@ -1,0 +1,1220 @@
+{
+ "_meta": {
+  "language": "tl",
+  "note": "Draft Tagalog written by the build team. Every string needs review by a native speaker before launch. Set needsReview to false only after review. Keys not listed here fall back to English (the review console is English only)."
+ },
+ "strings": {
+  "app.tagline": {
+   "text": "Pangangalaga sa mental health para sa mga Pilipino sa US, sa sarili mong wika.",
+   "needsReview": true
+  },
+  "app.prototype": {
+   "text": "Prototype",
+   "needsReview": true
+  },
+  "skip": {
+   "text": "Lumaktaw sa pangunahing nilalaman",
+   "needsReview": true
+  },
+  "nav.label": {
+   "text": "Pangunahin",
+   "needsReview": true
+  },
+  "nav.home": {
+   "text": "Home",
+   "needsReview": true
+  },
+  "nav.guide": {
+   "text": "Tulungan akong pumili",
+   "needsReview": true
+  },
+  "nav.browse": {
+   "text": "Maghanap",
+   "needsReview": true
+  },
+  "nav.resources": {
+   "text": "Mga resource",
+   "needsReview": true
+  },
+  "nav.crisis": {
+   "text": "Tulong sa krisis",
+   "needsReview": true
+  },
+  "nav.about": {
+   "text": "Tungkol dito",
+   "needsReview": true
+  },
+  "lang.label": {
+   "text": "Wika ng site na ito",
+   "needsReview": true
+  },
+  "lang.en": {
+   "text": "English",
+   "needsReview": true
+  },
+  "lang.tl": {
+   "text": "Tagalog",
+   "needsReview": true
+  },
+  "lang.draftNote": {
+   "text": "Draft pa ang tekstong Tagalog. Susuriin ito ng isang katutubong nagsasalita.",
+   "needsReview": true
+  },
+  "crisis.strip": {
+   "text": "Nasa krisis ka ba sa US? Tumawag o mag-text sa 988. Sa tawag, puwede kang humingi ng Tagalog interpreter. Puwedeng gumamit ng videophone ang mga Deaf. Nasa panganib ngayon? Tumawag sa 911.",
+   "needsReview": true
+  },
+  "crisis.region": {
+   "text": "Tulong sa krisis",
+   "needsReview": true
+  },
+  "crisis.call988": {
+   "text": "Tumawag sa 988",
+   "needsReview": true
+  },
+  "crisis.text988": {
+   "text": "Mag-text sa 988",
+   "needsReview": true
+  },
+  "crisis.chat988": {
+   "text": "Makipag-chat sa 988",
+   "needsReview": true
+  },
+  "crisis.call911": {
+   "text": "Tumawag sa 911",
+   "needsReview": true
+  },
+  "crisis.more": {
+   "text": "Iba pang tulong sa krisis",
+   "needsReview": true
+  },
+  "footer.prototype": {
+   "text": "Prototype ito. Karamihan sa mga listing ay kinopya mula sa mga pampublikong direktoryo sa Pilipinas nang hindi muna nagpapaalam sa mga provider. Maaaring mali o luma ang impormasyon.",
+   "needsReview": true
+  },
+  "footer.notEmergency": {
+   "text": "Hindi emergency service ang Ugnay.",
+   "needsReview": true
+  },
+  "footer.review": {
+   "text": "Pagsusuri ng team",
+   "needsReview": true
+  },
+  "footer.about": {
+   "text": "Tungkol sa site na ito",
+   "needsReview": true
+  },
+  "common.loading": {
+   "text": "Nilo-load ang direktoryo",
+   "needsReview": true
+  },
+  "common.loadError": {
+   "text": "Hindi namin ma-load ang direktoryo. Kung ikaw ang nagpapatakbo ng prototype, tingnan kung tumatakbo ang Firebase emulator.",
+   "needsReview": true
+  },
+  "common.back": {
+   "text": "Bumalik",
+   "needsReview": true
+  },
+  "common.next": {
+   "text": "Susunod",
+   "needsReview": true
+  },
+  "common.continue": {
+   "text": "Magpatuloy",
+   "needsReview": true
+  },
+  "common.skip": {
+   "text": "Laktawan",
+   "needsReview": true
+  },
+  "common.yes": {
+   "text": "Oo",
+   "needsReview": true
+  },
+  "common.no": {
+   "text": "Hindi",
+   "needsReview": true
+  },
+  "common.close": {
+   "text": "Isara",
+   "needsReview": true
+  },
+  "common.showMore": {
+   "text": "Magpakita pa",
+   "needsReview": true
+  },
+  "common.notKnown": {
+   "text": "Hindi alam",
+   "needsReview": true
+  },
+  "common.and": {
+   "text": "at",
+   "needsReview": true
+  },
+  "common.to": {
+   "text": "hanggang",
+   "needsReview": true
+  },
+  "common.or": {
+   "text": "o",
+   "needsReview": true
+  },
+  "home.title": {
+   "text": "Maghanap ng pangangalaga sa mental health sa sarili mong wika",
+   "needsReview": true
+  },
+  "home.intro": {
+   "text": "Nakalista sa Ugnay ang mga psychiatrist, psychologist, counselor, klinika at support group, at ang mga wikang maaari nilang gamitin: Tagalog, Ilocano, Cebuano at iba pa.",
+   "needsReview": true
+  },
+  "home.guide.title": {
+   "text": "Tulungan akong pumili",
+   "needsReview": true
+  },
+  "home.guide.body": {
+   "text": "Sumagot sa ilang maiikling tanong. Magmumungkahi kami ng uri ng tulong na bagay sa iyo at ipapakita ang mga tugmang listing. Walang sine-save sa mga ilalagay mo.",
+   "needsReview": true
+  },
+  "home.browse.title": {
+   "text": "Maghanap",
+   "needsReview": true
+  },
+  "home.browse.body": {
+   "text": "Ikaw mismo ang maghanap at mag-filter ng lahat ng listing, ayon sa wika, lugar, halaga at iba pa.",
+   "needsReview": true
+  },
+  "home.samples": {
+   "text": "Wala pa kaming totoong listing sa United States. Gawa-gawa lang ang mga listing sa US na may markang \"Sample listing\", para ipakita kung paano gagana ang site.",
+   "needsReview": true
+  },
+  "home.counts": {
+   "text": "Sa ngayon: {providers} tao at {organizations} klinika, ospital at serbisyo, karamihan ay nasa Pilipinas.",
+   "needsReview": true
+  },
+  "browse.title": {
+   "text": "Mga listing",
+   "needsReview": true
+  },
+  "browse.search.label": {
+   "text": "Maghanap ayon sa pangalan, lugar, wika o pangangailangan",
+   "needsReview": true
+  },
+  "browse.search.placeholder": {
+   "text": "Halimbawa: Tagalog, anxiety, Quezon City",
+   "needsReview": true
+  },
+  "browse.search.button": {
+   "text": "Maghanap",
+   "needsReview": true
+  },
+  "browse.filters": {
+   "text": "Mga filter",
+   "needsReview": true
+  },
+  "browse.filters.count": {
+   "text": "Mga filter ({count})",
+   "needsReview": true
+  },
+  "browse.filters.clear": {
+   "text": "Alisin ang lahat ng filter",
+   "needsReview": true
+  },
+  "browse.filters.done": {
+   "text": "Ipakita ang mga resulta",
+   "needsReview": true
+  },
+  "browse.results": {
+   "text": "{count} listing",
+   "needsReview": true
+  },
+  "browse.results.one": {
+   "text": "1 listing",
+   "needsReview": true
+  },
+  "browse.noResults": {
+   "text": "Walang tugmang listing. Subukang mag-alis ng filter.",
+   "needsReview": true
+  },
+  "browse.fromGuide": {
+   "text": "Galing ang mga resultang ito sa mga sagot mo sa Tulungan akong pumili.",
+   "needsReview": true
+  },
+  "browse.editAnswers": {
+   "text": "Baguhin ang mga sagot ko",
+   "needsReview": true
+  },
+  "browse.preferNote": {
+   "text": "Nauuna ang mga listing na bumabanggit sa sinabi mo sa amin.",
+   "needsReview": true
+  },
+  "filter.language": {
+   "text": "Wika",
+   "needsReview": true
+  },
+  "filter.language.likely": {
+   "text": "Isama ang mga posibleng tugma",
+   "needsReview": true
+  },
+  "filter.language.likelyHelp": {
+   "text": "Ang \"posible\" ay hula namin batay sa lugar kung saan nagtatrabaho ang provider. Wala pang nagkukumpirma nito.",
+   "needsReview": true
+  },
+  "filter.language.counts": {
+   "text": "Ipinapakita ang {strong} na verified o sinabi ng source at {likely} na posible",
+   "needsReview": true
+  },
+  "filter.type": {
+   "text": "Uri ng tulong",
+   "needsReview": true
+  },
+  "filter.licensedOnly": {
+   "text": "Mga lisensyadong propesyonal at serbisyo lang",
+   "needsReview": true
+  },
+  "filter.type.org": {
+   "text": "Mga klinika, ospital at serbisyo",
+   "needsReview": true
+  },
+  "filter.type.support_group": {
+   "text": "Mga support group",
+   "needsReview": true
+  },
+  "filter.concerns": {
+   "text": "Ano ang nangyayari",
+   "needsReview": true
+  },
+  "filter.populations": {
+   "text": "Para kanino",
+   "needsReview": true
+  },
+  "filter.format": {
+   "text": "Paraan",
+   "needsReview": true
+  },
+  "filter.mode": {
+   "text": "Online o harapan",
+   "needsReview": true
+  },
+  "filter.mode.any": {
+   "text": "Kahit alin",
+   "needsReview": true
+  },
+  "filter.mode.online": {
+   "text": "Online",
+   "needsReview": true
+  },
+  "filter.mode.in_person": {
+   "text": "Harapan",
+   "needsReview": true
+  },
+  "filter.location": {
+   "text": "Lugar",
+   "needsReview": true
+  },
+  "filter.country": {
+   "text": "Bansa",
+   "needsReview": true
+  },
+  "filter.region": {
+   "text": "Rehiyon o estado",
+   "needsReview": true
+  },
+  "filter.province": {
+   "text": "Probinsya o county",
+   "needsReview": true
+  },
+  "filter.city": {
+   "text": "Lungsod",
+   "needsReview": true
+  },
+  "filter.any": {
+   "text": "Kahit saan",
+   "needsReview": true
+  },
+  "filter.onlineOnly": {
+   "text": "Online lang",
+   "needsReview": true
+  },
+  "filter.alsoOnline": {
+   "text": "Ipakita rin ang mga listing sa ibang lugar na may online na session",
+   "needsReview": true
+  },
+  "filter.cost": {
+   "text": "Halaga",
+   "needsReview": true
+  },
+  "filter.cost.any": {
+   "text": "Kahit magkano",
+   "needsReview": true
+  },
+  "filter.cost.free": {
+   "text": "Libre",
+   "needsReview": true
+  },
+  "filter.cost.low": {
+   "text": "Libre o mura",
+   "needsReview": true
+  },
+  "filter.cost.help": {
+   "text": "Karamihan sa mga listing ay hindi nagsasabi ng singil. Ipinapakita lang ng mga opsyong ito ang mga listing na nagsasabi.",
+   "needsReview": true
+  },
+  "filter.time": {
+   "text": "Oras",
+   "needsReview": true
+  },
+  "filter.evening": {
+   "text": "Bakante sa gabi ko",
+   "needsReview": true
+  },
+  "filter.eveningHelp": {
+   "text": "Mula 5 pm hanggang 10 pm sa time zone mo ({zone}).",
+   "needsReview": true
+  },
+  "filter.weekend": {
+   "text": "Bakante tuwing weekend",
+   "needsReview": true
+  },
+  "filter.access": {
+   "text": "Accessibility",
+   "needsReview": true
+  },
+  "access.sign": {
+   "text": "Sign language",
+   "needsReview": true
+  },
+  "access.text": {
+   "text": "Session sa text",
+   "needsReview": true
+  },
+  "access.deaf": {
+   "text": "Bukas sa Deaf",
+   "needsReview": true
+  },
+  "access.visual": {
+   "text": "Suporta sa may kapansanan sa paningin",
+   "needsReview": true
+  },
+  "filter.services": {
+   "text": "Mga serbisyo",
+   "needsReview": true
+  },
+  "sort.label": {
+   "text": "Ayusin ayon sa",
+   "needsReview": true
+  },
+  "sort.best": {
+   "text": "Pinakatugma",
+   "needsReview": true
+  },
+  "sort.nearest": {
+   "text": "Pinakamalapit",
+   "needsReview": true
+  },
+  "sort.cost": {
+   "text": "Pinakamura",
+   "needsReview": true
+  },
+  "sort.nearestHelp": {
+   "text": "Pumili ng lugar para maayos ayon sa pinakamalapit.",
+   "needsReview": true
+  },
+  "card.licensedIn": {
+   "text": "May lisensya sa: {places}",
+   "needsReview": true
+  },
+  "card.sample": {
+   "text": "Sample listing",
+   "needsReview": true
+  },
+  "card.langUnverified": {
+   "text": "Hindi pa kumpirmado ang wika",
+   "needsReview": true
+  },
+  "card.noAddress": {
+   "text": "Walang eksaktong address",
+   "needsReview": true
+  },
+  "card.howWeKnow": {
+   "text": "Paano namin ito nalaman",
+   "needsReview": true
+  },
+  "card.next": {
+   "text": "Susunod na nakalistang oras: {when}, oras mo ({asOf})",
+   "needsReview": true
+  },
+  "card.asOf": {
+   "text": "noong {date}",
+   "needsReview": true
+  },
+  "card.online": {
+   "text": "Online",
+   "needsReview": true
+  },
+  "card.supportGroup": {
+   "text": "Support group",
+   "needsReview": true
+  },
+  "card.free": {
+   "text": "Libre",
+   "needsReview": true
+  },
+  "ev.verified": {
+   "text": "verified",
+   "needsReview": true
+  },
+  "ev.self_reported": {
+   "text": "sariling pahayag",
+   "needsReview": true
+  },
+  "ev.stated_by_source": {
+   "text": "sinabi ng source",
+   "needsReview": true
+  },
+  "ev.inferred": {
+   "text": "posible",
+   "needsReview": true
+  },
+  "ev.unknown": {
+   "text": "hindi alam",
+   "needsReview": true
+  },
+  "ev.long.verified": {
+   "text": "Kinumpirma ng Ugnay team",
+   "needsReview": true
+  },
+  "ev.long.self_reported": {
+   "text": "Sinabi ng provider",
+   "needsReview": true
+  },
+  "ev.long.stated_by_source": {
+   "text": "Sinabi ng source",
+   "needsReview": true
+  },
+  "ev.long.inferred": {
+   "text": "Posible: hula batay sa lugar ng trabaho nila, hindi kumpirmado",
+   "needsReview": true
+  },
+  "ev.long.unknown": {
+   "text": "Hindi alam",
+   "needsReview": true
+  },
+  "ev.legend": {
+   "text": "Mga label ng wika: ang may check ay kinumpirma ng team namin; ang buo ay sinabi ng isang source; ang putol-putol na may \"posible\" ay hula namin.",
+   "needsReview": true
+  },
+  "fee.free": {
+   "text": "Libre",
+   "needsReview": true
+  },
+  "fee.sliding": {
+   "text": "Sliding scale",
+   "needsReview": true
+  },
+  "fee.per.session": {
+   "text": "bawat session",
+   "needsReview": true
+  },
+  "fee.per.consultation": {
+   "text": "bawat konsultasyon",
+   "needsReview": true
+  },
+  "fee.per.hour": {
+   "text": "bawat oras",
+   "needsReview": true
+  },
+  "fee.approx": {
+   "text": "mga {usd}",
+   "needsReview": true
+  },
+  "fee.rateNote": {
+   "text": "Ang tinatayang halaga sa US dollar ay batay sa exchange rate noong {date}.",
+   "needsReview": true
+  },
+  "profile.back": {
+   "text": "Bumalik sa mga resulta",
+   "needsReview": true
+  },
+  "profile.notFound": {
+   "text": "Hindi namin makita ang listing na ito. Maaaring tinanggal na ito o pinagsama sa ibang listing.",
+   "needsReview": true
+  },
+  "profile.unclaimed": {
+   "text": "Kinopya ang listing na ito mula sa isang pampublikong direktoryo. Hindi pa ito nasusuri ng provider.",
+   "needsReview": true
+  },
+  "profile.sample": {
+   "text": "Sample listing ito. Hindi ito totoong tao o lugar.",
+   "needsReview": true
+  },
+  "profile.phLicensed": {
+   "text": "May lisensya sa Pilipinas. Hindi pa alam kung puwede silang tumanggap ng kliyenteng nasa estado mo.",
+   "needsReview": true
+  },
+  "profile.languages": {
+   "text": "Mga wika",
+   "needsReview": true
+  },
+  "profile.languagesNone": {
+   "text": "Wala pang alam na wika. Tumawag at magtanong bago mag-book.",
+   "needsReview": true
+  },
+  "profile.locations": {
+   "text": "Saan",
+   "needsReview": true
+  },
+  "profile.onlineOnly": {
+   "text": "Online lang",
+   "needsReview": true
+  },
+  "profile.contact": {
+   "text": "Paano makipag-ugnayan",
+   "needsReview": true
+  },
+  "profile.contactNone": {
+   "text": "Wala pang contact details.",
+   "needsReview": true
+  },
+  "profile.call": {
+   "text": "Tumawag sa {number}",
+   "needsReview": true
+  },
+  "profile.email": {
+   "text": "Mag-email sa {address}",
+   "needsReview": true
+  },
+  "profile.website": {
+   "text": "Website",
+   "needsReview": true
+  },
+  "profile.book": {
+   "text": "Mag-book ng session",
+   "needsReview": true
+  },
+  "profile.social": {
+   "text": "Social media page",
+   "needsReview": true
+  },
+  "profile.fees": {
+   "text": "Singil",
+   "needsReview": true
+  },
+  "profile.insurance": {
+   "text": "Insurance: {list}",
+   "needsReview": true
+  },
+  "profile.hours": {
+   "text": "Nakalistang oras",
+   "needsReview": true
+  },
+  "profile.hoursZone": {
+   "text": "Ipinapakita sa time zone mo ({zone}). Mga oras noong {date}.",
+   "needsReview": true
+  },
+  "profile.about": {
+   "text": "Tungkol",
+   "needsReview": true
+  },
+  "profile.profession": {
+   "text": "Propesyon",
+   "needsReview": true
+  },
+  "profile.credentials": {
+   "text": "Mga kredensyal",
+   "needsReview": true
+  },
+  "profile.specialties": {
+   "text": "Mga espesyalidad",
+   "needsReview": true
+  },
+  "profile.concerns": {
+   "text": "Tumutulong sa",
+   "needsReview": true
+  },
+  "profile.populations": {
+   "text": "Nakikipagtrabaho sa",
+   "needsReview": true
+  },
+  "profile.approaches": {
+   "text": "Mga pamamaraan",
+   "needsReview": true
+  },
+  "profile.formats": {
+   "text": "Paraan",
+   "needsReview": true
+  },
+  "profile.memberships": {
+   "text": "Mga membership",
+   "needsReview": true
+  },
+  "profile.affiliations": {
+   "text": "Mga klinika at ospital",
+   "needsReview": true
+  },
+  "profile.licenses": {
+   "text": "Mga lisensya",
+   "needsReview": true
+  },
+  "profile.accepting": {
+   "text": "Tumatanggap ng bagong kliyente",
+   "needsReview": true
+  },
+  "profile.sources": {
+   "text": "Saan galing ang listing na ito",
+   "needsReview": true
+  },
+  "profile.consent": {
+   "text": "Status ng listing",
+   "needsReview": true
+  },
+  "profile.lastUpdate": {
+   "text": "Huling update ng source: {date}",
+   "needsReview": true
+  },
+  "profile.lastVerified": {
+   "text": "Huling sinuri ng team namin: {date}",
+   "needsReview": true
+  },
+  "profile.people": {
+   "text": "Mga taong nakalista rito",
+   "needsReview": true
+  },
+  "profile.services": {
+   "text": "Mga serbisyo",
+   "needsReview": true
+  },
+  "profile.payment": {
+   "text": "Bayad",
+   "needsReview": true
+  },
+  "profile.delivery": {
+   "text": "Paano ibinibigay ang serbisyo",
+   "needsReview": true
+  },
+  "profile.inclusivity": {
+   "text": "Bukas sa",
+   "needsReview": true
+  },
+  "profile.classification": {
+   "text": "Uri",
+   "needsReview": true
+  },
+  "profile.mhpss": {
+   "text": "Antas ng pangangalaga",
+   "needsReview": true
+  },
+  "profile.channels": {
+   "text": "Paano sila makakausap",
+   "needsReview": true
+  },
+  "profile.audience": {
+   "text": "Para kanino",
+   "needsReview": true
+  },
+  "mhpss.1": {
+   "text": "Antas 1: mga batayang serbisyo at kaligtasan",
+   "needsReview": true
+  },
+  "mhpss.2": {
+   "text": "Antas 2: suporta ng komunidad at pamilya",
+   "needsReview": true
+  },
+  "mhpss.3": {
+   "text": "Antas 3: nakatutok na suporta, gaya ng counseling",
+   "needsReview": true
+  },
+  "mhpss.4": {
+   "text": "Antas 4: espesyal na pangangalaga sa mental health",
+   "needsReview": true
+  },
+  "prov.button": {
+   "text": "Mga source para sa {field}",
+   "needsReview": true
+  },
+  "prov.from": {
+   "text": "Mula sa",
+   "needsReview": true
+  },
+  "prov.observed": {
+   "text": "Nakita noong {date}",
+   "needsReview": true
+  },
+  "prov.how": {
+   "text": "Gaano kasigurado: {evidence}",
+   "needsReview": true
+  },
+  "prov.none": {
+   "text": "Walang nakatalang source.",
+   "needsReview": true
+  },
+  "prov.inference": {
+   "text": "Hula batay sa rehiyon kung saan sila nagtatrabaho. Hindi kumpirmado.",
+   "needsReview": true
+  },
+  "prov.team": {
+   "text": "Kinumpirma ng Ugnay team.",
+   "needsReview": true
+  },
+  "feedback.title": {
+   "text": "Tulungan kaming panatilihing tama ang listing na ito",
+   "needsReview": true
+  },
+  "feedback.worked": {
+   "text": "Nakatulong ba sa iyo ang listing na ito?",
+   "needsReview": true
+  },
+  "feedback.language": {
+   "text": "Nagsalita ba sila sa wika mo?",
+   "needsReview": true
+  },
+  "feedback.thanks": {
+   "text": "Salamat. Na-save namin ang sagot mo nang walang pangalan mo.",
+   "needsReview": true
+  },
+  "feedback.privacy": {
+   "text": "Ang sagot mo at ang petsa lang ang sine-save namin. Wala tungkol sa iyo.",
+   "needsReview": true
+  },
+  "feedback.error": {
+   "text": "Hindi namin na-save ang sagot mo. Pakisubukan ulit mamaya.",
+   "needsReview": true
+  },
+  "resources.title": {
+   "text": "Mga resource",
+   "needsReview": true
+  },
+  "resources.intro": {
+   "text": "Mga crisis line at iba pang libreng tulong.",
+   "needsReview": true
+  },
+  "resources.us": {
+   "text": "Sa United States",
+   "needsReview": true
+  },
+  "resources.ph": {
+   "text": "Para sa pamilya sa Pilipinas",
+   "needsReview": true
+  },
+  "resources.groups": {
+   "text": "Mga support group at tulong ng komunidad",
+   "needsReview": true
+  },
+  "resources.verified": {
+   "text": "Sinuri noong {date}",
+   "needsReview": true
+  },
+  "resources.languages": {
+   "text": "Mga wika: {list}",
+   "needsReview": true
+  },
+  "resources.hours": {
+   "text": "Oras: {hours}",
+   "needsReview": true
+  },
+  "channel.call": {
+   "text": "Tumawag sa {value}",
+   "needsReview": true
+  },
+  "channel.text": {
+   "text": "Mag-text sa {value}",
+   "needsReview": true
+  },
+  "channel.chat": {
+   "text": "Makipag-chat online",
+   "needsReview": true
+  },
+  "channel.videophone": {
+   "text": "Videophone: {value}",
+   "needsReview": true
+  },
+  "channel.website": {
+   "text": "Website",
+   "needsReview": true
+  },
+  "crisis.title": {
+   "text": "Tulong sa krisis",
+   "needsReview": true
+  },
+  "crisis.lead": {
+   "text": "Kung maaari mong masaktan ang sarili mo o ang iba, o nasa panganib ka, humingi ng tulong ngayon. Hindi mo kailangang harapin ito nang mag-isa.",
+   "needsReview": true
+  },
+  "crisis.988.title": {
+   "text": "988 Suicide and Crisis Lifeline (US)",
+   "needsReview": true
+  },
+  "crisis.988.body": {
+   "text": "Libre at pribado, 24 oras araw-araw. Tumawag, mag-text o makipag-chat.",
+   "needsReview": true
+  },
+  "crisis.988.tagalog": {
+   "text": "Sa tawag sa telepono, humingi ng Tagalog interpreter. Sa voice call lang may Tagalog interpretation.",
+   "needsReview": true
+  },
+  "crisis.988.interpreters": {
+   "text": "May mga interpreter sa mahigit 240 wika.",
+   "needsReview": true
+  },
+  "crisis.988.deaf": {
+   "text": "Puwedeng tumawag sa 988 gamit ang videophone ang mga Deaf at hirap makarinig, para makausap ang mga counselor na gumagamit ng American Sign Language.",
+   "needsReview": true
+  },
+  "crisis.911.title": {
+   "text": "Nasa panganib ngayon?",
+   "needsReview": true
+  },
+  "crisis.911.body": {
+   "text": "Tumawag sa 911 para sa pulis, bumbero o ambulansya.",
+   "needsReview": true
+  },
+  "crisis.ph.title": {
+   "text": "Para sa pamilya sa Pilipinas",
+   "needsReview": true
+  },
+  "crisis.ph.body": {
+   "text": "Bukas 24 oras araw-araw ang crisis hotline ng National Center for Mental Health.",
+   "needsReview": true
+  },
+  "crisis.ph.landline": {
+   "text": "Gumagana ang 1553 mula sa mga landline sa Pilipinas.",
+   "needsReview": true
+  },
+  "crisis.sources": {
+   "text": "Sinuri noong Nobyembre 2026 gamit ang 988lifeline.org, samhsa.gov at mentalhealthph.org.",
+   "needsReview": true
+  },
+  "about.title": {
+   "text": "Tungkol sa Ugnay",
+   "needsReview": true
+  },
+  "about.what.title": {
+   "text": "Ano ito",
+   "needsReview": true
+  },
+  "about.what.body": {
+   "text": "Ang Ugnay ay maagang prototype ng isang direktoryo na tumutulong sa mga Pilipino sa United States na makahanap ng pangangalaga sa mental health sa wikang komportable sila. Hindi ito nagbibigay ng therapy o payo, at hindi ito emergency service.",
+   "needsReview": true
+  },
+  "about.how.title": {
+   "text": "Paano kinokolekta ang mga listing",
+   "needsReview": true
+  },
+  "about.how.body": {
+   "text": "Isang program ang kumokopya ng mga pampublikong listing mula sa mga direktoryo sa ibaba, nililinis ang mga ito, pinagsasama ang mga doble, at itinatala kung saan galing ang bawat detalye. Pagkatapos, sinusuri ng team namin ang mga detalye sa telepono o email. \"Verified\" ang nakasulat sa mga detalyeng nasuri namin.",
+   "needsReview": true
+  },
+  "about.consent.title": {
+   "text": "Pahintulot",
+   "needsReview": true
+  },
+  "about.consent.body": {
+   "text": "Sa prototype na ito, inilista namin ang mga provider mula sa mga pampublikong direktoryo sa Pilipinas nang hindi muna nagtatanong sa kanila. Bawat ganitong listing ay may markang \"unclaimed\" at \"consent not obtained\". Kakausapin namin ang mga provider at susuriin ang pahintulot bago ang anumang pampublikong paglulunsad.",
+   "needsReview": true
+  },
+  "about.samples.title": {
+   "text": "Mga sample listing",
+   "needsReview": true
+  },
+  "about.samples.body": {
+   "text": "Wala pa kaming totoong listing sa United States. Gawa-gawa lang ang mga listing na \"Sample Therapist\", para ipakita kung paano gagana ang site. Palagi silang may markang \"Sample listing\".",
+   "needsReview": true
+  },
+  "about.languages.title": {
+   "text": "Paano namin ipinapakita ang mga wika",
+   "needsReview": true
+  },
+  "about.languages.body": {
+   "text": "Karamihan sa mga source ay hindi nagsasabi kung anong wika ang gamit ng provider. Kapag hindi namin alam, maaari kaming humula batay sa rehiyon kung saan sila nagtatrabaho at lalagyan namin ito ng \"posible\". Hindi katotohanan ang hula. Tumawag at magtanong bago mag-book.",
+   "needsReview": true
+  },
+  "about.licensing.title": {
+   "text": "Mga lisensya at ang US",
+   "needsReview": true
+  },
+  "about.licensing.body": {
+   "text": "Karamihan sa mga provider dito ay may lisensya sa Pilipinas. Hindi pa alam kung puwede silang tumanggap ng kliyenteng nakatira sa estado mo. Magtanong sa kanila, at alamin ang mga patakaran ng estado mo.",
+   "needsReview": true
+  },
+  "about.correct.title": {
+   "text": "Pagtatama at pag-aalis",
+   "needsReview": true
+  },
+  "about.correct.body": {
+   "text": "Kung tungkol sa iyo ang isang listing at gusto mo itong baguhin o alisin, o may nakita kang mali, sabihin sa amin sa {email}. Agad naming inaaksyunan ang mga hiling na mag-alis.",
+   "needsReview": true
+  },
+  "about.privacy.title": {
+   "text": "Ang privacy mo",
+   "needsReview": true
+  },
+  "about.privacy.body": {
+   "text": "Walang account, ad, cookie o tracker ang site na ito. Hindi sine-save ng Tulungan akong pumili ang mga sagot mo. Ang mabilis na feedback sa isang listing ay nagse-save lang ng sagot mo at ng petsa.",
+   "needsReview": true
+  },
+  "about.sources.title": {
+   "text": "Mga source",
+   "needsReview": true
+  },
+  "about.totals": {
+   "text": "Huling update {date}: {providers} tao, {organizations} organisasyon at {resources} resource.",
+   "needsReview": true
+  },
+  "guide.title": {
+   "text": "Tulungan akong pumili",
+   "needsReview": true
+  },
+  "guide.progress": {
+   "text": "Tanong {n} sa {total}",
+   "needsReview": true
+  },
+  "guide.exit": {
+   "text": "Lumabas papuntang Maghanap",
+   "needsReview": true
+  },
+  "guide.nothingSaved": {
+   "text": "Walang sine-save sa mga ilalagay mo rito.",
+   "needsReview": true
+  },
+  "guide.safety.q": {
+   "text": "Iniisip mo bang tapusin ang buhay mo, o nasa panganib ka ba ngayon?",
+   "needsReview": true
+  },
+  "guide.safety.yes": {
+   "text": "Oo",
+   "needsReview": true
+  },
+  "guide.safety.not_sure": {
+   "text": "Hindi ako sigurado",
+   "needsReview": true
+  },
+  "guide.safety.no": {
+   "text": "Hindi",
+   "needsReview": true
+  },
+  "guide.safety.box": {
+   "text": "Pakiusap, humingi ng tulong ngayon. Makakatulong ang pakikipag-usap sa isang tao, anumang oras.",
+   "needsReview": true
+  },
+  "guide.who.q": {
+   "text": "Para kanino ito?",
+   "needsReview": true
+  },
+  "guide.who.me": {
+   "text": "Para sa akin",
+   "needsReview": true
+  },
+  "guide.who.child": {
+   "text": "Sa anak kong bata o teenager",
+   "needsReview": true
+  },
+  "guide.who.adult": {
+   "text": "Sa ibang adult",
+   "needsReview": true
+  },
+  "guide.who.family_ph": {
+   "text": "Sa kapamilya ko sa Pilipinas",
+   "needsReview": true
+  },
+  "guide.language.q": {
+   "text": "Anong wika ang gusto mong gamitin sa pag-uusap?",
+   "needsReview": true
+  },
+  "guide.language.help": {
+   "text": "Pumili ng kahit ilan.",
+   "needsReview": true
+  },
+  "guide.language.english_ok": {
+   "text": "Ayos lang ang English",
+   "needsReview": true
+  },
+  "guide.concerns.q": {
+   "text": "Ano ang nangyayari?",
+   "needsReview": true
+  },
+  "guide.concerns.help": {
+   "text": "Pumili ng kahit ilan, o laktawan ang tanong na ito.",
+   "needsReview": true
+  },
+  "guide.help.q": {
+   "text": "Anong klaseng tulong ang hinahanap mo?",
+   "needsReview": true
+  },
+  "guide.help.talk": {
+   "text": "May makausap",
+   "needsReview": true
+  },
+  "guide.help.medication": {
+   "text": "Gamot",
+   "needsReview": true
+  },
+  "guide.help.both": {
+   "text": "Pareho",
+   "needsReview": true
+  },
+  "guide.help.not_sure": {
+   "text": "Hindi ako sigurado",
+   "needsReview": true
+  },
+  "guide.where.q": {
+   "text": "Paano mo gustong makipagkita?",
+   "needsReview": true
+  },
+  "guide.where.online": {
+   "text": "Online (video, telepono o chat)",
+   "needsReview": true
+  },
+  "guide.where.in_person": {
+   "text": "Harapan",
+   "needsReview": true
+  },
+  "guide.where.either": {
+   "text": "Kahit alin",
+   "needsReview": true
+  },
+  "guide.where.state": {
+   "text": "Saan ka nakatira?",
+   "needsReview": true
+  },
+  "guide.where.outside": {
+   "text": "Sa labas ng US",
+   "needsReview": true
+  },
+  "guide.where.choose": {
+   "text": "Pumili ng estado",
+   "needsReview": true
+  },
+  "guide.budget.q": {
+   "text": "Magkano ang kaya mong bayaran?",
+   "needsReview": true
+  },
+  "guide.budget.free_low": {
+   "text": "Libre o mura",
+   "needsReview": true
+  },
+  "guide.budget.moderate": {
+   "text": "Katamtamang halaga",
+   "needsReview": true
+  },
+  "guide.budget.any": {
+   "text": "Hindi problema ang halaga",
+   "needsReview": true
+  },
+  "guide.when.q": {
+   "text": "Kailan ka bakante?",
+   "needsReview": true
+  },
+  "guide.when.help": {
+   "text": "Hindi kailangang sagutin.",
+   "needsReview": true
+  },
+  "guide.when.evenings": {
+   "text": "Gabi",
+   "needsReview": true
+  },
+  "guide.when.weekends": {
+   "text": "Weekend",
+   "needsReview": true
+  },
+  "guide.when.any": {
+   "text": "Kahit kailan",
+   "needsReview": true
+  },
+  "guide.result.title": {
+   "text": "Ang mungkahi namin",
+   "needsReview": true
+  },
+  "guide.result.count": {
+   "text": "{count} listing ang tugma sa mga sagot mo.",
+   "needsReview": true
+  },
+  "guide.result.countOne": {
+   "text": "1 listing ang tugma sa mga sagot mo.",
+   "needsReview": true
+  },
+  "guide.result.see": {
+   "text": "Tingnan ang mga listing",
+   "needsReview": true
+  },
+  "guide.result.none": {
+   "text": "Wala pang listing na tugma sa lahat ng sagot mo. Buksan ang Maghanap at mag-alis ng filter, o tumawag sa isang crisis line kung kailangan mo ng tulong ngayon.",
+   "needsReview": true
+  },
+  "guide.result.crisis": {
+   "text": "Kung lumala ang pakiramdam mo, tumawag o mag-text sa 988. Nasa panganib ngayon? Tumawag sa 911.",
+   "needsReview": true
+  },
+  "guide.result.restart": {
+   "text": "Magsimula ulit",
+   "needsReview": true
+  },
+  "guide.reason.medication": {
+   "text": "Dahil nagtanong ka tungkol sa gamot, o nabanggit mo ang nakalilitong pag-iisip, iminumungkahi namin ang isang psychiatrist.",
+   "needsReview": true
+  },
+  "guide.reason.both": {
+   "text": "Para sa talk therapy kasabay ng gamot, puwedeng makipagtulungan sa psychiatrist ang isang psychologist o lisensyadong therapist.",
+   "needsReview": true
+  },
+  "guide.reason.talk": {
+   "text": "Para may makausap, iminumungkahi namin ang isang psychologist, lisensyadong therapist o counselor.",
+   "needsReview": true
+  },
+  "guide.reason.not_sure": {
+   "text": "Kung hindi ka sigurado, magandang unang hakbang ang isang psychologist. Puwede ka nilang i-refer sa isang psychiatrist kung makakatulong ang gamot.",
+   "needsReview": true
+  },
+  "guide.reason.child": {
+   "text": "Inuuna namin ang mga provider na nakikipagtrabaho sa mga bata at teenager.",
+   "needsReview": true
+  },
+  "guide.reason.free_talk": {
+   "text": "Kasama rin ang mga support group at libreng serbisyo.",
+   "needsReview": true
+  },
+  "guide.reason.substance": {
+   "text": "Kasama ang mga lugar na may drug rehabilitation. Posible ang paggaling, at malakas na unang hakbang ang paghingi ng tulong.",
+   "needsReview": true
+  },
+  "guide.reason.family_ph": {
+   "text": "Ipinapakita namin ang mga opsyong harapan sa Pilipinas. Para sa krisis doon, bukas 24 oras araw-araw ang hotline ng National Center for Mental Health.",
+   "needsReview": true
+  },
+  "guide.supportGroupAbout": {
+   "text": "Pinagsasama ng support group ang mga taong may magkakatulad na karanasan, sa pangunguna ng isang facilitator. Hindi ito gamutan, pero marami ang natutulungan nito.",
+   "needsReview": true
+  },
+  "guide.talkToPerson": {
+   "text": "Makipag-usap sa isang tao",
+   "needsReview": true
+  },
+  "guide.required": {
+   "text": "Pakipili ng sagot.",
+   "needsReview": true
+  },
+  "navigator.title": {
+   "text": "Makipag-usap sa isang tao",
+   "needsReview": true
+  },
+  "navigator.body": {
+   "text": "Malapit na, isang sinanay na navigator ang puwedeng tumawag sa iyo pabalik para tulungan kang makahanap ng pangangalaga. Hindi pa ito handa, kaya walang kinokolekta ang pahinang ito.",
+   "needsReview": true
+  },
+  "navigator.meanwhile": {
+   "text": "Habang hinihintay ito, puwede mong gamitin ang Tulungan akong pumili o Maghanap. Kung kailangan mo ng tulong ngayon, tumawag o mag-text sa 988.",
+   "needsReview": true
+  },
+  "notFound.title": {
+   "text": "Hindi makita ang pahina",
+   "needsReview": true
+  },
+  "notFound.body": {
+   "text": "Walang ganitong pahina.",
+   "needsReview": true
+  },
+  "about.correct.noEmail": {
+   "text": "ang Ugnay team (maglalagay kami ng address bago ilunsad)",
+   "needsReview": true
+  }
+ }
+}
