@@ -44,6 +44,17 @@ def test_ppa_affiliations_split_on_br_and_semicolons():
     assert affs[1]["phones"] == ["(02) 8000 0102"] and affs[2]["phones"] == []
 
 
+def test_ppa_affiliations_never_use_phones_emails_or_links_as_names():
+    html = ("<p><strong>CLINIC AFFILIATIONS</strong></p>"
+            "<p>Example Clinic<br />\n1 Example St, Quezon City</p>"
+            "<p>0900 000 0101<br />\nclinic@example.org<br />\nhttps://booking.example.org/</p>"
+            "<p>(02) 8000 0102</p>")
+    affs = parse_affiliations(html)
+    assert [a["name"] for a in affs] == ["Example Clinic"]
+    assert affs[0]["phones"] == ["0900 000 0101", "(02) 8000 0102"]
+    assert affs[0]["addressText"] == "1 Example St, Quezon City"
+
+
 def test_pap_tables_keep_specialty_and_period():
     rows = parse_certified((FIXTURES / "pap" / "2026-01-15" / "certified.html").read_text(encoding="utf-8"))
     assert len(rows) == 7
@@ -92,6 +103,12 @@ def test_maiden_and_married_names_merge_only_with_corroboration():
     a2 = _features("Maria Clara R. Reyes-Santos", phone="(02) 8000 0110")
     b2 = _features("Maria C. Santos", phone="(02) 8000 0110")
     assert score_people(a2, b2)[1] == "auto"
+
+
+def test_second_given_name_in_surname_first_rosters():
+    a = _features("Liwanag-Ramos, Rosa Amihan")
+    b = _features("Rosa Amihan Liwanag-Ramos, M. D.")
+    assert score_people(a, b)[1] == "auto"
 
 
 def test_different_people_do_not_merge():

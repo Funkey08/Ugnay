@@ -57,6 +57,7 @@ class PersonFeatures:
     affs: set[str]
     profession: str | None
     credentials: set[str]
+    given_alt: list[str] | None = None  # given plus middle, for "Surname, Given Second" rosters
 
 
 def person_features(d: Draft) -> PersonFeatures | None:
@@ -75,6 +76,8 @@ def person_features(d: Draft) -> PersonFeatures | None:
         phones=set(d.fields.get("contact.phones", [])), emails=set(d.fields.get("contact.emails", [])),
         places={p for p in places if p}, affs={a for a in affs if a},
         profession=d.fields.get("profession"), credentials={c.lower() for c in d.fields.get("credentials", [])},
+        # In "Liwanag, Rosa Amihan" the last word may be a second given name rather than a middle name.
+        given_alt=given + [names.norm_token(pn.middle)] if (pn.surname_first and pn.middle) else None,
     )
 
 
@@ -98,6 +101,13 @@ def score_people(a: PersonFeatures, b: PersonFeatures) -> tuple[float, str | Non
     if subset and first_eq and overlap:
         name_score = max(name_score, 0.95)
     exact = a.given == b.given and overlap
+    n_given = len(a.given)
+    if not exact and overlap:
+        for x, y in ((a.given_alt, b.given), (a.given, b.given_alt)):
+            if x and y and x == y:
+                exact, n_given = True, len(x)
+                name_score = max(name_score, 0.97)
+                break
     # A middle initial may be the initial of a maiden surname or of a second given name ("Maria C." for "Maria Clara").
     a_ok = a.surname_initials | {g[0] for g in a.given[1:]}
     b_ok = b.surname_initials | {g[0] for g in b.given[1:]}
@@ -130,12 +140,15 @@ def score_people(a: PersonFeatures, b: PersonFeatures) -> tuple[float, str | Non
         score -= 0.40
         reasons.append("different professions")
     score = round(min(score, 1.5), 3)
-    corroborated = shared_contact or same_place or same_aff or bool(a.credentials & b.credentials - {"md"})
+    # The same stated profession also corroborates: each professional roster is small (about 600 psychiatrists in the
+    # Philippines), so two different psychiatrists with exactly the same full name are very rare.
+    same_profession = bool(a.profession and a.profession == b.profession)
+    corroborated = shared_contact or same_place or same_aff or same_profession or bool(a.credentials & b.credentials - {"md"})
     band = None
     if not mi_conflict and not prof_conflict:
         if shared_contact and name_score >= 0.80:
             band = "auto"
-        elif exact and (len(a.given) >= 2 or (a.mi and a.mi == b.mi) or corroborated):
+        elif exact and (n_given >= 2 or (a.mi and a.mi == b.mi) or corroborated):
             band = "auto"
         elif name_score >= 0.97 and corroborated:
             band = "auto"

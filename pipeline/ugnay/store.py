@@ -136,7 +136,7 @@ def counts(db) -> dict[str, int]:
     out = {}
     for coll in ("providers", "organizations", "resources", "claims", "flags", "matchCandidates", "feedback"):
         try:
-            out[coll] = db.collection(coll).count().get()[0][0].value
+            out[coll] = int(db.collection(coll).count().get()[0][0].value)
         except Exception:  # count() aggregation may be unavailable on old emulators
             out[coll] = sum(1 for _ in db.collection(coll).select([]).stream())
     return out

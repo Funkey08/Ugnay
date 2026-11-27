@@ -16,6 +16,16 @@ from ugnay.adapters.base import Adapter, SourceRecord
 
 API = "https://philippinepsychiatricassociation.org/wp-json/wp/v2/"
 PHONE_LINE = re.compile(r"(?:\+?\d[\d\s().-]{6,}\d)")
+NOT_A_NAME = re.compile(r"@|^(https?://|www\.)|^[\d\s()+./-]{7,}$", re.I)
+
+
+def _is_phone_like(ln: str) -> bool:
+    return bool(re.fullmatch(r"[\d\s()+./-]{7,}", ln))
+
+
+def _is_phone_line(ln: str) -> bool:
+    digits = re.sub(r"\D", "", ln)
+    return bool(PHONE_LINE.search(ln)) and len(digits) >= 7 and len(digits) >= 0.5 * len(re.sub(r"\s", "", ln)) and "@" not in ln
 
 
 def _lines(el) -> list[str]:
@@ -53,15 +63,20 @@ def parse_affiliations(content_html: str) -> list[dict]:
             elif blocks[-1]:
                 blocks.append([])
         for block in blocks:
+            # Lines that are only a phone, email or link are not clinic names. A phone line before any name
+            # belongs to the previous affiliation; emails and links (often booking pages) are dropped here.
+            while block and NOT_A_NAME.search(block[0]):
+                ln = block.pop(0)
+                if out and _is_phone_line(ln):
+                    out[-1]["phones"].append(ln)
             if not block:
                 continue
             name = block[0]
             phones, addr = [], []
             for ln in block[1:]:
-                digits = re.sub(r"\D", "", ln)
-                if PHONE_LINE.search(ln) and len(digits) >= 7 and len(digits) >= 0.5 * len(re.sub(r"\s", "", ln)):
+                if _is_phone_line(ln):
                     phones.append(ln)
-                else:
+                elif not NOT_A_NAME.search(ln) or _is_phone_like(ln):
                     addr.append(ln)
             # "Name; Other Hospital" on one line means two affiliations.
             names = [n.strip() for n in name.split(";") if n.strip()] if role == "hospital" else [name]

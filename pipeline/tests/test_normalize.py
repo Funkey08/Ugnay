@@ -42,6 +42,21 @@ def test_trailing_credential_without_comma_and_spaced_hyphen():
     assert pn.credentials == ["MD"]
 
 
+@pytest.mark.parametrize("raw,display,suffix", [
+    ("Juan Santos, M. D.", "Juan Santos", None),
+    ("Pedro G. Ramos, Jr.", "Pedro G. Ramos Jr.", "Jr."),
+    ("Pedro G. Ramos, Jr., M.D.", "Pedro G. Ramos Jr.", "Jr."),
+    ("Ramos, Jr. Pedro G.", "Pedro G. Ramos Jr.", "Jr."),
+    ("Ramos, III Pedro Garcia", "Pedro G. Ramos III", "III"),
+    ("Lito Jason Reyes, MP, RPm, RPsy", "Lito Jason Reyes", None),
+])
+def test_spaced_credentials_and_suffixes_after_commas(raw, display, suffix):
+    pn = names.parse_person_name(raw)
+    assert pn.display() == display
+    assert pn.suffix == suffix
+    assert not pn.surname_first or pn.surname == "Ramos"
+
+
 def test_org_name_key_ignores_noise():
     assert names.org_name_key("St. Example's Medical Center, Inc.") == names.org_name_key("Saint Examples Medical Center")
 

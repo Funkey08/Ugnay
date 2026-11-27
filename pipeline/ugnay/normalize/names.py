@@ -40,6 +40,19 @@ def is_credential(token: str) -> bool:
     return _clean_token(token) in CREDENTIALS
 
 
+def looks_like_credential(token: str) -> bool:
+    """Known credentials, plus short abbreviations with two or more capitals after a comma ("MP", "RPm", "CHRA")."""
+    if is_credential(token):
+        return True
+    t = token.strip(".,")
+    return 2 <= len(t) <= 6 and sum(ch.isupper() for ch in t) >= 2 and t.isalpha()
+
+
+def _suffix(token: str) -> str:
+    s = token.rstrip(".").capitalize()
+    return s.upper() if s.lower() in ("ii", "iii", "iv") else s + "."
+
+
 def canonical_credential(token: str) -> str:
     key = _clean_token(token)
     return CANONICAL_CREDENTIALS.get(key, key.upper())
@@ -113,14 +126,22 @@ def parse_person_name(raw: str) -> ParsedName:
     s = re.sub(r'"[^"]*"', " ", s)
     s = re.sub(r"\([^)]*\)", " ", s)
     s = re.sub(r"\s*-\s*", "-", s)
+    s = re.sub(r"\bM\.\s*D\b\.?", "MD", s)  # "M. D." and "M.D" are one credential
     s = re.sub(r"\s+", " ", s).strip(" ,;")
     pn = ParsedName(nicknames=[n.strip() for n in nicknames if n.strip()])
 
     parts = [p.strip() for p in s.split(",") if p.strip()]
-    # Peel credentials off the end (", MD, FPPA" or "... MD").
-    while len(parts) > 1 and all(is_credential(t) for t in parts[-1].split()):
-        pn.credentials = [c.strip() for c in parts[-1].split()] + pn.credentials
-        parts.pop()
+    # Peel credentials and suffixes off the end (", MD, FPPA", ", Jr." or "... MD").
+    while len(parts) > 1:
+        last = parts[-1].split()
+        if all(looks_like_credential(t) for t in last):
+            pn.credentials = [c.strip() for c in last] + pn.credentials
+            parts.pop()
+        elif len(last) == 1 and _clean_token(last[0]) in SUFFIXES and not pn.suffix:
+            pn.suffix = _suffix(last[0])
+            parts.pop()
+        else:
+            break
     surname_part = None
     if len(parts) >= 2:
         first_tokens = parts[0].split()
@@ -138,12 +159,11 @@ def parse_person_name(raw: str) -> ParsedName:
         tokens.pop(0)
     while tokens and is_credential(tokens[-1]) and len(tokens) > 1:
         pn.credentials.insert(0, tokens.pop())
-    if tokens and _clean_token(tokens[-1]) in SUFFIXES and len(tokens) > 2:
-        pn.suffix = tokens.pop().rstrip(".").capitalize()
-        if pn.suffix.lower() in ("ii", "iii", "iv"):
-            pn.suffix = pn.suffix.upper()
-        else:
-            pn.suffix += "."
+    if tokens and _clean_token(tokens[-1]) in SUFFIXES and len(tokens) > 2 and not pn.suffix:
+        pn.suffix = _suffix(tokens.pop())
+    # "Liwanag, Jr. Andres G.": a suffix right after the comma.
+    if surname_part is not None and tokens and _clean_token(tokens[0]) in SUFFIXES and len(tokens) > 1 and not pn.suffix:
+        pn.suffix = _suffix(tokens.pop(0))
     pn.credentials = [canonical_credential(c) for c in pn.credentials if c.strip(".,")]
 
     if surname_part is not None:
