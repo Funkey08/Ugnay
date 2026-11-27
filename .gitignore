@@ -28,6 +28,7 @@ data/imports/*
 !data/imports/TEMPLATE_verifications.csv
 reports/*
 !reports/.gitkeep
+!reports/DEMO.md
 
 # Local settings and secrets
 .env

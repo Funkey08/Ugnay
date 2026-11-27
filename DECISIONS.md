@@ -56,3 +56,11 @@ One entry per non-obvious choice. Newest at the bottom. Format: date, decision, 
 ## 2026-11-27: Informational flags
 - **Decision:** MISSING_COORDINATES, LICENSED_ELSEWHERE, LICENSE_NOT_VERIFIED, SAMPLE_LISTING and UNCLAIMED_NO_CONSENT are computed and stored but hidden from the review console's default queue.
 - **Reason:** They apply to nearly every record (no geocoding yet; almost every provider is licensed in the Philippines), so they would bury the actionable flags.
+
+## 2026-11-27: Duplicate hotlines merge
+- **Decision:** Resources (hotlines and support groups) are matched with the same rules as organizations, using the phone numbers in their channels.
+- **Reason:** MentalHealthPH lists some hotlines more than once, and the NCMH line also comes from our seed file. The first full build merged 6 such pairs.
+
+## 2026-11-27: Sample names say the profession
+- **Decision:** The 15 samples are named "Sample Therapist", "Sample Psychologist" or "Sample Psychiatrist" plus a letter (A to O), instead of "Sample Therapist A" to "Sample Therapist O" as the build contract suggested.
+- **Reason:** A psychiatrist called "Sample Therapist D" would be confusing next to the profession filters and the guide's suggestions. Every name still starts with "Sample", and every sample carries the "Sample listing" badge.
