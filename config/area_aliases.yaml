@@ -20,7 +20,8 @@ philippines:
   - {names: [cabanatuan], city: City of Cabanatuan}
   - {names: [butuan], city: City of Butuan}
   - {names: [pagadian], city: City of Pagadian}
-  - {names: [naga], city: City of Naga, province: Camarines Sur}
+  - {names: [naga, naga city], city: City of Naga, province: Camarines Sur}
+  - {names: [mt province, mountain province], province: Mountain Province}
   - {names: [lucena], city: City of Lucena}
   - {names: [las pinas], city: City of Las Pinas}
   - {names: [paranaque], city: City of Paranaque}

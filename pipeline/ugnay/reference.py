@@ -166,7 +166,7 @@ def write_reference(src: Path) -> tuple[Path, Path]:
     paths.REFERENCE.mkdir(parents=True, exist_ok=True)
     ph = paths.REFERENCE / "psgc_ph.json"
     us = paths.REFERENCE / "us_geo.json"
-    ph.write_text(json.dumps(build_psgc(src), ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    ph.write_text(json.dumps(build_psgc(src), ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8", newline="\n")
     us.write_text(json.dumps(build_us(src / "national_county2020.txt"), ensure_ascii=False, separators=(",", ":")) + "\n",
-                  encoding="utf-8")
+                  encoding="utf-8", newline="\n")
     return ph, us
