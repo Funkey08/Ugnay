@@ -13,7 +13,7 @@ from ugnay.adapters.ppa import parse_affiliations
 from ugnay.build import State, TeamData, build, load_records
 from ugnay.collect import collect
 from ugnay.drafts import normalize_record
-from ugnay.match import person_features, score_people
+from ugnay.match import find_pairs, person_features, score_people
 
 FIXTURES = paths.FIXTURES / "raw"
 
@@ -109,6 +109,21 @@ def test_second_given_name_in_surname_first_rosters():
     a = _features("Liwanag-Ramos, Rosa Amihan")
     b = _features("Rosa Amihan Liwanag-Ramos, M. D.")
     assert score_people(a, b)[1] == "auto"
+
+
+def test_line_breaks_inside_names_become_spaces():
+    rec = {"key": "mentalhealthph:9", "sourceId": "mentalhealthph", "entityType": "organization", "url": None,
+           "fetchedAt": "2026-01-01T00:00:00", "sourceModified": None,
+           "draft": {"name": "Example Medical Center\nDepartment of Psychiatry "}}
+    assert [d.name for d in normalize_record(rec)] == ["Example Medical Center Department of Psychiatry"]
+
+
+def test_duplicate_hotlines_merge():
+    def rec(key: str) -> dict:
+        return {"key": key, "sourceId": "mentalhealthph", "entityType": "resource", "url": None, "fetchedAt": "2026-01-01T00:00:00",
+                "sourceModified": None, "draft": {"name": "Example Hope Line", "phones": ["0900 000 0180"], "resourceKind": "crisis_line"}}
+    drafts = [d for r in (rec("mentalhealthph:1"), rec("mentalhealthph:2")) for d in normalize_record(r)]
+    assert [(p.entityType, p.band) for p in find_pairs(drafts)] == [("resource", "auto")]
 
 
 def test_different_people_do_not_merge():

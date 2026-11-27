@@ -8,6 +8,8 @@ Organizations are compared on normalized names, contacts and place. Every pair g
 
 from __future__ import annotations
 
+import re
+
 import hashlib
 from collections import defaultdict
 from dataclasses import dataclass, field
@@ -258,7 +260,34 @@ def find_pairs(drafts: list[Draft]) -> list[Pair]:
             score, band, reasons = score_orgs(a, b)
             if band:
                 pairs[pid] = Pair(pid, "organization", *sorted((a.key, b.key)), score=score, band=band, reasons=reasons)
+
+    # Resources (hotlines, support groups): the same rules as organizations, with phones taken from their channels.
+    res = [f for f in (resource_features(d) for d in drafts if d.entityType == "resource") if f]
+    rblocks = _blocks(res, lambda f: rare(f) + [f"p:{p}" for p in f.phones])
+    for members in rblocks.values():
+        if len(members) < 2 or len(members) > MAX_BLOCK:
+            continue
+        for i, j in combinations(members, 2):
+            a, b = res[i], res[j]
+            pid = pair_id("resource", a.key, b.key)
+            if pid in pairs:
+                continue
+            score, band, reasons = score_orgs(a, b)
+            if band:
+                pairs[pid] = Pair(pid, "resource", *sorted((a.key, b.key)), score=score, band=band, reasons=reasons)
     return list(pairs.values())
+
+
+def resource_features(d: Draft) -> OrgFeatures | None:
+    f = org_features(d)
+    if f is None:
+        return None
+    for c in d.fields.get("channels", []) or []:
+        if c.get("type") in ("call", "text") and c.get("value"):
+            digits = re.sub(r"[^\d+]", "", str(c["value"]))
+            if len(digits) >= 7:
+                f.phones.add(digits)
+    return f
 
 
 class UnionFind:

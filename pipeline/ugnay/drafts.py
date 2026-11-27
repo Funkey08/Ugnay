@@ -114,7 +114,7 @@ def normalize_record(rec: dict) -> list[Draft]:
     langs = []
     for lang in d.get("languages") or []:
         langs += parse_language_labels([lang["label"]], lang.get("evidence", "stated_by_source"), sid)
-    raw_name = (d.get("name") or "").strip()
+    raw_name = " ".join((d.get("name") or "").split())  # some sources put line breaks inside names
     drafts: list[Draft] = []
 
     common = {
@@ -158,7 +158,7 @@ def normalize_record(rec: dict) -> list[Draft]:
         drafts.append(draft)
         # Clinics and hospitals listed as affiliations become organization drafts.
         for i, aff in enumerate(d.get("affiliations") or []):
-            aname = (aff.get("name") or "").strip(" .,;")
+            aname = " ".join((aff.get("name") or "").split()).strip(" .,;")
             key_tokens = names.org_name_key(aname).split()
             generic = not key_tokens or all(t in COMMON_ORG_WORDS for t in key_tokens) or len(aname) < 5
             akey = f"{rec['key']}#aff{i}"
