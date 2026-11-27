@@ -49,6 +49,20 @@ ugnay make-reviewer you@example.org
 npm run web                                # http://127.0.0.1:5173
 ```
 
+### On Windows PowerShell
+
+The commands above are for bash (macOS, Linux, Git Bash). In PowerShell, steps 1 to 3 are:
+
+```powershell
+Copy-Item .env.example .env
+python -m venv "$HOME\.venvs\ugnay"          # use $HOME: PowerShell passes a bare ~ to python literally
+& "$HOME\.venvs\ugnay\Scripts\Activate.ps1"
+pip install -e "pipeline[dev]"
+npm --prefix web install
+```
+
+Steps 4 to 7 are the same, each in its own PowerShell window: `npm run emulators` in the first; `ugnay demo` and `ugnay make-reviewer you@example.org` in a second (run the `Activate.ps1` line there first); `npm run web` in a third. If PowerShell refuses to run `Activate.ps1`, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once.
+
 `ugnay --help` lists every command: `collect`, `build`, `seed`, `demo`, `run-all`, `report`, `export`, `vocab`, `make-reviewer`, `status` and `reference`. The pipeline refuses to write anywhere but a reachable emulator with a `demo-` project ID.
 
 ## Tests
