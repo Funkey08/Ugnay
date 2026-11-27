@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { DateTime } from "luxon";
+import { BadgeCheck, CalendarClock, ChevronRight, Info, MapPin, UsersRound, Wallet } from "lucide-react";
 import { useI18n } from "../i18n";
 import type { Prepared } from "../lib/search";
 import { placeLine } from "../lib/locations";
@@ -8,6 +9,7 @@ import { formatSlot, nextSlot } from "../lib/time";
 import { label } from "../vocab";
 import type { Cost, Provider } from "../types";
 import { Badge, formatDate, LanguageChips } from "./common";
+import { FORMAT_ICONS, Icon, ORG_ICONS, PROFESSION_ICONS, type LucideIcon } from "./icons";
 
 export function entityPath(p: Prepared): string {
   const e = p.entry;
@@ -48,7 +50,27 @@ export function FeeLine({ cost, payment }: { cost: Cost | undefined; payment?: s
   );
 }
 
-export function ResultCard({ p, visitorZone }: { p: Prepared; visitorZone: string }) {
+/** Initials for a person's avatar, skipping titles such as "Dr." and single letters such as middle initials. */
+export function initials(name: string): string {
+  const words = name
+    .replace(/\b(Dr|Dra|Mr|Mrs|Ms|Jr|Sr|III|II|IV)\.?(?=\s|$)/g, "")
+    .split(/\s+/)
+    .filter((w) => w.length > 2 || (w.length === 2 && !w.endsWith(".")));
+  if (!words.length) return name.slice(0, 1).toUpperCase();
+  const first = words[0][0];
+  const last = words.length > 1 ? words[words.length - 1][0] : "";
+  return (first + last).toUpperCase();
+}
+
+export function Avatar({ name, icon, tone, size = "md" }: { name: string; icon?: LucideIcon; tone: "person" | "org" | "group"; size?: "md" | "lg" }) {
+  return (
+    <span className={`avatar avatar-${tone} avatar-${size}`} aria-hidden="true">
+      {icon ? <Icon as={icon} size={size === "lg" ? 30 : 22} /> : initials(name)}
+    </span>
+  );
+}
+
+export function ResultCard({ p, visitorZone, index = 0 }: { p: Prepared; visitorZone: string; index?: number }) {
   const { t, lang, locale } = useI18n();
   const e = p.entry;
   const it = e.item;
@@ -66,22 +88,46 @@ export function ResultCard({ p, visitorZone }: { p: Prepared; visitorZone: strin
       : e.type === "organization"
         ? label("org_kinds", e.item.kind, lang)
         : t("card.supportGroup");
+  const kindIcon =
+    e.type === "provider" ? PROFESSION_ICONS[e.item.profession ?? ""] : e.type === "organization" ? ORG_ICONS[e.item.kind ?? ""] : UsersRound;
   const formats = e.type === "resource" ? [] : e.item.formats ?? [];
   const occ = e.type === "resource" ? null : nextSlot(e.item.availability, visitorZone, DateTime.now());
   const asOf = e.type === "resource" ? null : e.item.availability?.asOf;
   const licenses = e.type === "provider" ? (e.item as Provider).licenses ?? [] : [];
   const jurisdictions = [...new Set(licenses.map((l) => jurisdictionName(l.jurisdiction)))];
   const payment = e.type === "organization" ? e.item.payment : undefined;
+  const place = loc ? placeLine(loc) : p.online ? t("card.online") : null;
+  const words = useFeeWords();
+  const hasFee = e.type !== "resource" && (!!feeText(e.item.cost, words) || !!payment?.includes("free"));
   return (
-    <article className="card" aria-labelledby={`h-${it.id}`}>
-      <h3 className="card-title" id={`h-${it.id}`}>
-        <Link to={path}>{it.displayName}</Link>
-      </h3>
-      {kind && <p className="card-kind">{kind}</p>}
-      <p className="card-place">
-        {loc ? placeLine(loc) : p.online ? t("card.online") : null}
-        {loc && p.online && !p.inPerson ? ` (${t("card.online")})` : ""}
-      </p>
+    <article className="card result-card" aria-labelledby={`h-${it.id}`} style={{ ["--i" as string]: Math.min(index, 12) }}>
+      <div className="card-top">
+        {e.type === "provider" ? (
+          <Avatar name={it.displayName} tone="person" />
+        ) : (
+          <Avatar name={it.displayName} tone={e.type === "organization" ? "org" : "group"} icon={kindIcon ?? UsersRound} />
+        )}
+        <div className="card-heading">
+          <h3 className="card-title" id={`h-${it.id}`}>
+            <Link to={path}>{it.displayName}</Link>
+          </h3>
+          {kind && (
+            <p className="card-kind">
+              {e.type === "provider" && kindIcon && <Icon as={kindIcon} size={15} />}
+              {kind}
+            </p>
+          )}
+        </div>
+      </div>
+      {place && (
+        <p className="card-place">
+          <Icon as={MapPin} size={15} />
+          <span>
+            {place}
+            {loc && p.online && !p.inPerson ? ` (${t("card.online")})` : ""}
+          </span>
+        </p>
+      )}
       {(it.record?.isPlaceholder || flags.includes("LANGUAGE_UNVERIFIED") || (!hasStreet && e.type !== "resource")) && (
         <p className="badges">
           {it.record?.isPlaceholder && <Badge kind="sample">{t("card.sample")}</Badge>}
@@ -90,23 +136,45 @@ export function ResultCard({ p, visitorZone }: { p: Prepared; visitorZone: strin
         </p>
       )}
       {it.languages?.length > 0 && <LanguageChips entries={it.languages} max={6} />}
-      {formats.length > 0 && <p className="card-line">{formats.map((f) => label("formats", f, lang)).join(", ")}</p>}
-      {e.type !== "resource" && (
-        <p className="card-line">
-          <FeeLine cost={e.item.cost} payment={payment} />
-        </p>
-      )}
-      {occ && (
-        <p className="card-line">
-          {t("card.next", {
-            when: formatSlot(occ, locale, t("common.to")),
-            asOf: asOf ? t("card.asOf", { date: formatDate(asOf, locale) }) : "",
-          })}
-        </p>
-      )}
-      {jurisdictions.length > 0 && <p className="card-line">{t("card.licensedIn", { places: jurisdictions.join(", ") })}</p>}
+      <div className="card-facts">
+        {formats.length > 0 && (
+          <p className="card-line">
+            <span className="format-icons">
+              {formats.map((f) => (FORMAT_ICONS[f] ? <Icon key={f} as={FORMAT_ICONS[f]} size={15} /> : null))}
+            </span>
+            <span>{formats.map((f) => label("formats", f, lang)).join(", ")}</span>
+          </p>
+        )}
+        {hasFee && (
+          <p className="card-line">
+            <Icon as={Wallet} size={15} />
+            <FeeLine cost={e.item.cost} payment={payment} />
+          </p>
+        )}
+        {occ && (
+          <p className="card-line">
+            <Icon as={CalendarClock} size={15} />
+            <span>
+              {t("card.next", {
+                when: formatSlot(occ, locale, t("common.to")),
+                asOf: asOf ? t("card.asOf", { date: formatDate(asOf, locale) }) : "",
+              })}
+            </span>
+          </p>
+        )}
+        {jurisdictions.length > 0 && (
+          <p className="card-line">
+            <Icon as={BadgeCheck} size={15} />
+            <span>{t("card.licensedIn", { places: jurisdictions.join(", ") })}</span>
+          </p>
+        )}
+      </div>
       <p className="card-foot">
-        <Link to={`${path}#sources`}>{t("card.howWeKnow")}</Link>
+        <Link to={`${path}#sources`} className="card-how">
+          <Icon as={Info} size={14} />
+          {t("card.howWeKnow")}
+        </Link>
+        <Icon as={ChevronRight} size={18} className="card-chevron" />
       </p>
     </article>
   );

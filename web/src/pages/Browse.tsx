@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import { ArrowUpDown, Compass, SearchX, Search, SlidersHorizontal, Sparkles } from "lucide-react";
 import { useI18n } from "../i18n";
 import { WithData } from "../components/common";
 import { Filters } from "../components/Filters";
 import { ResultCard } from "../components/ResultCard";
+import { Icon } from "../components/icons";
 import type { DirectoryData } from "../data/DataContext";
 import { activeFilterCount, defaultFilters, filtersFromParams, filtersToParams, runSearch, type BrowseFilters, type SortKey } from "../lib/search";
 import { buildLocationTree, selectionDepth } from "../lib/locations";
@@ -42,14 +44,23 @@ function BrowseInner({ data }: { data: DirectoryData }) {
   const count = result.results.length;
   const nFilters = activeFilterCount(f);
   const hasPrefs = f.prefer.concerns.length + f.prefer.populations.length + f.prefer.specialties.length > 0;
+  // The results list remounts when the filters change, so the cards fade in again: a visible sign
+  // that the list was updated.
+  const listKey = params.toString();
 
   return (
     <div className="page browse">
-      <h1>{t("browse.title")}</h1>
+      <header className="page-head">
+        <h1>{t("browse.title")}</h1>
+        <p className="lead">{t("browse.lead")}</p>
+      </header>
       {f.fromGuide && (
-        <p className="note">
-          {t("browse.fromGuide")} <Link to="/guide">{t("browse.editAnswers")}</Link>
-          {hasPrefs && <> {t("browse.preferNote")}</>}
+        <p className="note note-guide">
+          <Icon as={Compass} size={18} />
+          <span>
+            {t("browse.fromGuide")} <Link to="/guide">{t("browse.editAnswers")}</Link>
+            {hasPrefs && <> {t("browse.preferNote")}</>}
+          </span>
         </p>
       )}
       <form
@@ -60,11 +71,14 @@ function BrowseInner({ data }: { data: DirectoryData }) {
           set({ q });
         }}
       >
-        <label htmlFor="q" className="search-label">
+        <label htmlFor="q" className="sr-only">
           {t("browse.search.label")}
         </label>
         <div className="search-row">
-          <input id="q" type="search" value={q} placeholder={t("browse.search.placeholder")} onChange={(e) => setQ(e.target.value)} />
+          <span className="search-field">
+            <Icon as={Search} size={20} className="search-icon" />
+            <input id="q" type="search" value={q} placeholder={t("browse.search.placeholder")} onChange={(e) => setQ(e.target.value)} />
+          </span>
           <button type="submit" className="btn btn-primary">
             {t("browse.search.button")}
           </button>
@@ -73,6 +87,7 @@ function BrowseInner({ data }: { data: DirectoryData }) {
       <div className="browse-layout">
         <div className="filters-col">
           <button type="button" className="btn btn-secondary filters-toggle" aria-expanded={panelOpen} aria-controls="filter-panel" onClick={() => setPanelOpen(!panelOpen)}>
+            <Icon as={SlidersHorizontal} size={18} />
             {nFilters ? t("browse.filters.count", { count: nFilters }) : t("browse.filters")}
           </button>
           <section id="filter-panel" className={`filter-panel ${panelOpen ? "open" : ""}`} aria-label={t("browse.filters")}>
@@ -98,6 +113,7 @@ function BrowseInner({ data }: { data: DirectoryData }) {
               {count === 1 ? t("browse.results.one") : t("browse.results", { count })}
             </h2>
             <label className="sort">
+              <Icon as={ArrowUpDown} size={16} />
               <span>{t("sort.label")}</span>
               <select value={f.sort} onChange={(e) => set({ sort: e.target.value as SortKey })}>
                 <option value="best">{t("sort.best")}</option>
@@ -111,20 +127,29 @@ function BrowseInner({ data }: { data: DirectoryData }) {
           {f.langs.length > 0 && (
             <p className="lang-counts">{t("filter.language.counts", { strong: result.strongCount, likely: result.likelyCount })}</p>
           )}
-          <p className="help">{t("ev.legend")}</p>
+          <p className="legend">
+            <Icon as={Sparkles} size={15} />
+            <span>{t("ev.legend")}</span>
+          </p>
           {count === 0 ? (
-            <p className="empty">{t("browse.noResults")}</p>
+            <div className="empty">
+              <span className="empty-icon">
+                <Icon as={SearchX} size={28} />
+              </span>
+              <h3>{t("browse.empty.title")}</h3>
+              <p>{t("browse.noResults")}</p>
+            </div>
           ) : (
-            <ol className="results">
-              {result.results.slice(0, shown).map((p) => (
+            <ol className="results" key={listKey}>
+              {result.results.slice(0, shown).map((p, i) => (
                 <li key={p.key}>
-                  <ResultCard p={p} visitorZone={zone} />
+                  <ResultCard p={p} visitorZone={zone} index={i % PAGE} />
                 </li>
               ))}
             </ol>
           )}
           {count > shown && (
-            <button type="button" className="btn btn-secondary" onClick={() => setShown(shown + PAGE)}>
+            <button type="button" className="btn btn-secondary show-more" onClick={() => setShown(shown + PAGE)}>
               {t("common.showMore")}
             </button>
           )}
