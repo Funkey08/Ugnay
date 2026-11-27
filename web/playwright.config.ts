@@ -22,6 +22,9 @@ export default defineConfig({
     trace: "retain-on-failure",
     timezoneId: "America/Los_Angeles",
     locale: "en-US",
+    // The site animates page changes and lists. Tests run with reduced motion (which the CSS honours)
+    // so accessibility checks never measure an element halfway through a fade.
+    reducedMotion: "reduce",
   },
   webServer: {
     // --bypass-lock lets the tests run while your own dev server (port 5173) is also running.

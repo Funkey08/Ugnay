@@ -1215,6 +1215,78 @@
   "about.correct.noEmail": {
    "text": "ang Ugnay team (maglalagay kami ng address bago ilunsad)",
    "needsReview": true
+  },
+  "home.eyebrow": {
+   "text": "Para sa mga Pilipino sa United States",
+   "needsReview": true
+  },
+  "home.cta.browse": {
+   "text": "Tingnan ang directory",
+   "needsReview": true
+  },
+  "home.guide.time": {
+   "text": "Mga 2 minuto. Walang sine-save.",
+   "needsReview": true
+  },
+  "home.langs.title": {
+   "text": "Magsimula sa wikang gamit mo",
+   "needsReview": true
+  },
+  "home.langs.body": {
+   "text": "Pumili ng wika para makita ang mga listing na maaaring gumagamit nito. Lagi naming sinasabi kung gaano kami kasigurado.",
+   "needsReview": true
+  },
+  "home.facts.title": {
+   "text": "Ano ang aasahan",
+   "needsReview": true
+  },
+  "home.fact.honest.title": {
+   "text": "Tapat tungkol sa wika",
+   "needsReview": true
+  },
+  "home.fact.honest.body": {
+   "text": "Sinasabi ng bawat wika kung sinuri ito ng aming team, sinabi ng isang source, o hula lang.",
+   "needsReview": true
+  },
+  "home.fact.private.title": {
+   "text": "Libre at pribado",
+   "needsReview": true
+  },
+  "home.fact.private.body": {
+   "text": "Walang account at walang tracking. Hindi sine-save ng Help me choose ang mga sagot mo.",
+   "needsReview": true
+  },
+  "home.fact.crisis.title": {
+   "text": "Tulong sa krisis, anumang oras",
+   "needsReview": true
+  },
+  "home.fact.crisis.body": {
+   "text": "Tumawag o mag-text sa 988, araw man o gabi. Sa tawag, puwede kang humingi ng Tagalog interpreter.",
+   "needsReview": true
+  },
+  "home.greetings": {
+   "text": "Mga pagbati sa mga wika ng Pilipinas",
+   "needsReview": true
+  },
+  "footer.explore": {
+   "text": "Tuklasin",
+   "needsReview": true
+  },
+  "footer.help": {
+   "text": "Humingi ng tulong",
+   "needsReview": true
+  },
+  "crisis.short": {
+   "text": "Kailangan mo ba ng tulong ngayon?",
+   "needsReview": true
+  },
+  "browse.lead": {
+   "text": "Hanapin ang lahat ng listing, o paliitin gamit ang mga filter.",
+   "needsReview": true
+  },
+  "browse.empty.title": {
+   "text": "Wala pang tugmang listing",
+   "needsReview": true
   }
  }
 }

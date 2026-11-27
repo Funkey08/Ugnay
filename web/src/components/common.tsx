@@ -1,5 +1,7 @@
 import { useId, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
+import { Check, ChevronRight, CircleHelp, FlaskConical, Info, LifeBuoy, MapPinOff, MessageSquareText, Phone, X } from "lucide-react";
+import { Icon, type LucideIcon } from "./icons";
 import { useI18n, type Key } from "../i18n";
 import { useDirectory, type DirectoryData } from "../data/DataContext";
 import type { Evidence, LanguageEntry, ProvenanceEntry } from "../types";
@@ -10,25 +12,39 @@ export function CrisisStrip() {
   const { t } = useI18n();
   return (
     <aside className="crisis-strip" aria-label={t("crisis.region")}>
-      <p className="crisis-text">{t("crisis.strip")}</p>
-      <div className="crisis-actions">
-        <a className="btn btn-crisis" href="tel:988">{t("crisis.call988")}</a>
-        <a className="btn btn-crisis" href="sms:988">{t("crisis.text988")}</a>
-        <a className="btn btn-crisis-outline" href="tel:911">{t("crisis.call911")}</a>
-        <Link className="crisis-more" to="/crisis">{t("crisis.more")}</Link>
+      <div className="crisis-inner">
+        <p className="crisis-text">
+          <Icon as={LifeBuoy} size={16} className="crisis-icon" />
+          {/* On small screens the short line shows and the full message stays available to screen readers. */}
+          <span className="crisis-short" aria-hidden="true">
+            {t("crisis.short")}
+          </span>
+          <span className="crisis-full">{t("crisis.strip")}</span>
+        </p>
+        <div className="crisis-actions">
+          <a className="crisis-link" href="tel:988">
+            <Icon as={Phone} size={14} />
+            {t("crisis.call988")}
+          </a>
+          <a className="crisis-link" href="sms:988">
+            <Icon as={MessageSquareText} size={14} />
+            {t("crisis.text988")}
+          </a>
+          <a className="crisis-link" href="tel:911">
+            <Icon as={Phone} size={14} />
+            {t("crisis.call911")}
+          </a>
+          <Link className="crisis-more" to="/crisis">
+            {t("crisis.more")}
+            <Icon as={ChevronRight} size={14} />
+          </Link>
+        </div>
       </div>
     </aside>
   );
 }
 
 // ----------------------------------------------------------------------------- evidence
-const EVIDENCE_ICON: Record<Evidence, string> = {
-  verified: "\u2713",
-  self_reported: "",
-  stated_by_source: "",
-  inferred: "",
-  unknown: "",
-};
 
 export function evidenceKey(e: Evidence): Key {
   return `ev.${e}` as Key;
@@ -44,7 +60,7 @@ export function LanguageChip({ entry }: { entry: LanguageEntry }) {
   const showWord = entry.evidence === "inferred" || entry.evidence === "self_reported" || entry.evidence === "unknown";
   return (
     <span className={`lang-chip ev-${entry.evidence}`} title={t(evidenceLongKey(entry.evidence))}>
-      {EVIDENCE_ICON[entry.evidence] && <span aria-hidden="true" className="ev-icon">{EVIDENCE_ICON[entry.evidence]}</span>}
+      {entry.evidence === "verified" && <Icon as={Check} size={14} className="ev-icon" />}
       {name}
       {entry.codeSwitching && entry.codeSwitching.length > 1 && <span className="lang-mix"> (Taglish)</span>}
       {showWord ? <span className="ev-word"> ({t(evidenceKey(entry.evidence))})</span> : <span className="sr-only"> ({t(evidenceKey(entry.evidence))})</span>}
@@ -71,8 +87,15 @@ function rank(e: Evidence): number {
   return { verified: 0, self_reported: 1, stated_by_source: 2, inferred: 3, unknown: 4 }[e];
 }
 
+const BADGE_ICONS = { sample: FlaskConical, warn: CircleHelp, info: MapPinOff } as const;
+
 export function Badge({ kind, children }: { kind: "sample" | "warn" | "info"; children: ReactNode }) {
-  return <span className={`badge badge-${kind}`}>{children}</span>;
+  return (
+    <span className={`badge badge-${kind}`}>
+      <Icon as={BADGE_ICONS[kind]} size={13} />
+      {children}
+    </span>
+  );
 }
 
 // ----------------------------------------------------------------------------- provenance
@@ -112,7 +135,7 @@ export function Provenance({ field, title, prov, profileUrls, languages }: Prove
   return (
     <>
       <button type="button" className="prov-btn" aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
-        <span aria-hidden="true">i</span>
+        <Icon as={Info} size={16} />
         <span className="sr-only">{t("prov.button", { field: title })}</span>
       </button>
       {open && (
@@ -153,7 +176,8 @@ export function Provenance({ field, title, prov, profileUrls, languages }: Prove
           ) : (
             <p>{t("prov.none")}</p>
           )}
-          <button type="button" className="link-btn" onClick={() => setOpen(false)}>
+          <button type="button" className="link-btn prov-close" onClick={() => setOpen(false)}>
+            <Icon as={X} size={14} />
             {t("common.close")}
           </button>
         </div>
@@ -163,11 +187,18 @@ export function Provenance({ field, title, prov, profileUrls, languages }: Prove
 }
 
 /** A section heading with its provenance button. */
-export function FieldHeading({ title, children, level = 2 }: { title: string; children?: ReactNode; level?: 2 | 3 }) {
+export function FieldHeading({ title, children, level = 2, icon }: { title: string; children?: ReactNode; level?: 2 | 3; icon?: LucideIcon }) {
   const H = level === 2 ? "h2" : "h3";
   return (
     <div className="field-head">
-      <H className="field-heading">{title}</H>
+      <H className="field-heading">
+        {icon && (
+          <span className="title-icon">
+            <Icon as={icon} size={17} />
+          </span>
+        )}
+        {title}
+      </H>
       {children}
     </div>
   );
@@ -179,9 +210,19 @@ export function WithData({ children }: { children: (data: DirectoryData) => Reac
   const { t } = useI18n();
   if (state.status === "loading") {
     return (
-      <p className="loading" role="status">
-        {t("common.loading")}
-      </p>
+      <div className="loading" role="status">
+        <p className="loading-text">{t("common.loading")}</p>
+        <div className="skeleton-list" aria-hidden="true">
+          {[0, 1, 2].map((i) => (
+            <div key={i} className="skeleton-card">
+              <span className="sk sk-avatar" />
+              <span className="sk sk-line w60" />
+              <span className="sk sk-line w40" />
+              <span className="sk sk-line w80" />
+            </div>
+          ))}
+        </div>
+      </div>
     );
   }
   if (state.status === "error") {
