@@ -1,0 +1,48 @@
+# Dependencies and build output
+node_modules/
+web/dist/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+
+# Firebase emulator state and logs
+emulator-data/
+firebase-debug.log*
+firestore-debug.log*
+ui-debug.log*
+database-debug.log*
+pubsub-debug.log*
+
+# Collected data. Never commit it: this repository is public and the data
+# describes real people. Regenerate it locally with the pipeline.
+data/raw/
+data/processed/
+data/state/
+data/imports/*
+!data/imports/README.md
+!data/imports/TEMPLATE_providers.csv
+!data/imports/TEMPLATE_verifications.csv
+reports/*
+!reports/.gitkeep
+
+# Local settings and secrets
+.env
+.env.*
+!.env.example
+
+# Test output
+web/test-results/
+web/playwright-report/
+web/blob-report/
+web/coverage/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

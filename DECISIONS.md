@@ -1,0 +1,42 @@
+# Decision log
+
+One entry per non-obvious choice. Newest at the bottom. Format: date, decision, reason, alternatives considered.
+
+## 2026-11-27: The platform is called Ugnay
+- **Decision:** Use "Ugnay" (Tagalog for "connection" or "link") everywhere: Firebase project ID `demo-ugnay`, Python package `ugnay`, User-Agent `UgnayPrototype/0.1`.
+- **Reason:** It is the tentative name chosen by the team. The product spec and build prompt in `docs/` were written under the earlier working name "Kausap".
+
+## 2026-11-27: No collected data in git
+- **Decision:** Raw pages, parsed records, build snapshots, emulator data and reports are gitignored. Test fixtures are synthetic (fake names, 555 phone numbers, example.org emails). Real practitioners' names used as examples in the docs were replaced with fictional ones.
+- **Reason:** The GitHub repository is public, and the collected data describes real people who have not consented to being listed. The consent question is deferred for the prototype, but republishing their details in a public repository is a separate exposure we do not need.
+- **Alternatives:** Committing a data snapshot would make the demo work without running the collectors. Instead, `ugnay demo` builds a synthetic dataset through the real pipeline.
+
+## 2026-11-27: firebase-tools runs through npx, pinned
+- **Decision:** `scripts/emulators.mjs` runs `npx -y firebase-tools@15.37.0`. It is not a dependency in any package.json.
+- **Reason:** The repository lives in a OneDrive folder. firebase-tools is large, and keeping it in the npx cache (outside OneDrive) avoids syncing hundreds of megabytes. The Python virtual environment is also created outside the repository for the same reason.
+
+## 2026-11-27: Firestore access from Python without firebase-admin
+- **Decision:** The pipeline uses `google-cloud-firestore` with anonymous credentials, which talks to the emulator when `FIRESTORE_EMULATOR_HOST` is set. Reviewer accounts are created through the Auth emulator's REST API.
+- **Reason:** It avoids credential handling that the emulator does not need, and it makes writing to a real project impossible by accident: the pipeline refuses to run without the emulator variable.
+
+## 2026-11-27: PSGC reference data from the PSGC API mirror
+- **Decision:** `data/reference/psgc_ph.json` is generated from https://psgc.gitlab.io/api (a public mirror of the Philippine Statistics Authority's PSGC publication), not from psa.gov.ph directly.
+- **Reason:** psa.gov.ph answered scripted requests with HTTP 403 (bot protection), and we do not work around bot protection. The mirror carries the official 9 and 10 digit codes. When someone downloads the official PSGC file by hand, regenerate the reference from it.
+- **Note:** Barangays are not included yet (about 42,000 rows); the sublocality level uses Manila's sub-municipalities and a small list of well-known areas such as Ortigas and Alabang.
+
+## 2026-11-27: Metro Manila as the second location level for NCR
+- **Decision:** For cities in the National Capital Region, `admin2` is `{ code: null, name: "Metro Manila" }`.
+- **Reason:** PSGC gives NCR cities "districts" instead of provinces, and nobody searches by district.
+
+## 2026-11-27: The pipeline is the only writer of directory records
+- **Decision:** The review console never edits provider, organization or resource documents. It writes team claims (`sourceId: "team"`, `evidence: "verified"`), flag status changes, and match decisions. `ugnay build` reads them and recomputes every record.
+- **Reason:** One place computes the published record, so a rebuild can never undo a reviewer's work, and every value keeps its provenance.
+- **Trade-off:** A reviewer's change shows on the public site after the next `ugnay build`, not instantly.
+
+## 2026-11-27: Client-side search
+- **Decision:** The web app loads all published records (about 1,000 to 2,000) once and searches them in the browser with MiniSearch.
+- **Reason:** It is enough for the prototype and needs no hosted service. A hosted search index (or a static JSON snapshot behind a CDN) is the upgrade path.
+
+## 2026-11-27: Conservative front-end versions
+- **Decision:** React Router 7 and TypeScript 5.9, even though newer major versions exist.
+- **Reason:** Stable, well-known APIs for a prototype that others will extend.

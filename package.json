@@ -1,0 +1,11 @@
+{
+  "name": "ugnay",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Ugnay prototype: a mental health directory for Filipinos in the United States, in their own language.",
+  "scripts": {
+    "emulators": "node scripts/emulators.mjs",
+    "emulators:fresh": "node scripts/emulators.mjs --fresh",
+    "web": "npm --prefix web run dev"
+  }
+}
