@@ -55,7 +55,10 @@ test("language filter shows verified or stated and likely counts", async ({ page
 
 test("the Tagalog toggle translates the site and shows the draft note", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: /TL/ }).click();
+  const tl = page.getByRole("button", { name: /TL/ });
+  await expect(tl.locator("svg.flag")).toBeVisible(); // the Philippine flag
+  await tl.click();
+  await expect(tl).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("sa sarili mong wika");
   await expect(page.getByText("Draft pa ang tekstong Tagalog")).toBeVisible();
   await expect(page.locator("html")).toHaveAttribute("lang", "tl");

@@ -7,6 +7,8 @@ const PAGES: [string, string, string][] = [
   ["Profile", "/browse?q=Sample%20Therapist%20A", "article.card"],
   ["Guide", "/guide", "h1"],
   ["Crisis", "/crisis", "h1"],
+  ["Resources", "/resources", "article.card"],
+  ["About", "/about", "h1"],
 ];
 
 for (const [name, path, ready] of PAGES) {

@@ -62,7 +62,9 @@ test("review work reaches the public site after a build", async ({ page }) => {
   await page.getByRole("link", { name: "Teresa Q. Lim" }).click();
   const chip = page.locator(".lang-chip.ev-verified").filter({ hasText: "Kapampangan" });
   await expect(chip).toBeVisible();
-  await expect(chip).toContainText("\u2713");
+  // A verified language shows a check mark icon and says "verified" to screen readers.
+  await expect(chip.locator(".ev-icon")).toBeVisible();
+  await expect(chip).toContainText("verified");
   await expect(page.getByText("Language unverified")).toHaveCount(0);
   await expect(page.getByText(/Last checked by our team/)).toBeVisible();
 });
