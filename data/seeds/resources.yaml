@@ -1,0 +1,45 @@
+# Resources verified by the team, with the pages that support each fact. Checked November 22 to 27, 2026.
+# MentalHealthPH crisis hotlines and support groups are imported automatically from that source.
+resources:
+  - key: us-988
+    displayName: 988 Suicide and Crisis Lifeline
+    kind: crisis_line
+    country: US
+    audience: Anyone in the United States who is in crisis or worried about someone.
+    description: Free, confidential support 24 hours a day by call, text or chat. Calls can be connected to interpreters in more than 240 languages, including Tagalog. Deaf and hard of hearing callers can use a videophone to reach counselors who use American Sign Language.
+    url: https://988lifeline.org/
+    verifiedAt: "2026-11-22"
+    languages: [English, Spanish, Tagalog, American Sign Language]
+    channels:
+      - {type: call, value: "988", hours: 24 hours a day, languages: [eng, spa], notes: Ask for an interpreter. Tagalog interpretation is available 24 hours a day by voice call only.}
+      - {type: text, value: "988", hours: 24 hours a day, languages: [eng, spa]}
+      - {type: chat, value: "https://988lifeline.org/chat/", hours: 24 hours a day, languages: [eng, spa]}
+      - {type: videophone, value: "988", hours: 24 hours a day, languages: [ase], notes: For Deaf and hard of hearing callers using a videophone.}
+    sources:
+      - https://www.samhsa.gov/mental-health/988/faqs
+      - https://988lifeline.org/interpretation-services/tagalog/
+
+  - key: us-911
+    displayName: 911 Emergency
+    kind: crisis_line
+    country: US
+    audience: Anyone in immediate danger in the United States.
+    description: Call 911 if you or someone else is in immediate danger.
+    verifiedAt: "2026-11-22"
+    channels:
+      - {type: call, value: "911", hours: 24 hours a day}
+
+  - key: ph-ncmh
+    displayName: National Center for Mental Health crisis hotline (Philippines)
+    kind: crisis_line
+    country: PH
+    audience: People in the Philippines who are in crisis or at risk of suicide, and families helping someone there.
+    description: The Department of Health and National Center for Mental Health crisis hotline in the Philippines, open 24 hours a day.
+    url: https://mentalhealthph.org/help/
+    verifiedAt: "2026-11-22"
+    channels:
+      - {type: call, value: "1553", hours: 24 hours a day, notes: From landlines in the Philippines.}
+      - {type: call, value: "+63 917 899 8727", hours: 24 hours a day}
+      - {type: call, value: "+63 2 7989 8727", hours: 24 hours a day}
+    sources:
+      - https://mentalhealthph.org/help/

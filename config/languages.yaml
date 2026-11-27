@@ -1,0 +1,26 @@
+# Controlled language list (ISO 639-3 codes). Aliases are matched case-insensitively when parsing sources.
+# Tagalog labels are drafts until a native speaker reviews them (needsReview).
+languages:
+  - {code: tgl, en: Tagalog, tl: Tagalog, aliases: [tagalog], filter: true}
+  - {code: fil, en: Filipino, tl: Filipino, aliases: [filipino, pilipino], satisfies: [tgl], filter: false}
+  - {code: eng, en: English, tl: Ingles, aliases: [english, ingles], filter: true}
+  - {code: ceb, en: Cebuano (Bisaya), tl: Cebuano (Bisaya), aliases: [cebuano, bisaya, binisaya, visayan, sugbuanon], filter: true}
+  - {code: ilo, en: Ilocano, tl: Ilocano, aliases: [ilocano, ilokano, iloko, iloco], filter: true}
+  - {code: hil, en: Hiligaynon (Ilonggo), tl: Hiligaynon (Ilonggo), aliases: [hiligaynon, ilonggo, ilongo], filter: true}
+  - {code: pam, en: Kapampangan, tl: Kapampangan, aliases: [kapampangan, pampango, pampangueno], filter: true}
+  - {code: war, en: Waray, tl: Waray, aliases: [waray, waray-waray, winaray], filter: true}
+  - {code: bcl, en: Bikol, tl: Bikol, aliases: [bikol, bicol, bicolano, bikolano, central bikol], filter: true}
+  - {code: pag, en: Pangasinan, tl: Pangasinan, aliases: [pangasinan, pangasinense], filter: true}
+  - {code: cbk, en: Chavacano, tl: Chavacano, aliases: [chavacano, chabacano, zamboangueno], filter: true}
+  - {code: tsg, en: Tausug, tl: Tausug, aliases: [tausug, bahasa sug], filter: true}
+  - {code: mdh, en: Maguindanao, tl: Maguindanao, aliases: [maguindanao, maguindanaon], filter: true}
+  - {code: mrw, en: Maranao, tl: Maranao, aliases: [maranao], filter: true}
+  - {code: nan, en: Hokkien, tl: Hokkien, aliases: [hokkien, fookien, lan-nang, lannang, minnan], filter: true}
+  - {code: spa, en: Spanish, tl: Espanyol, aliases: [spanish, espanol], filter: true}
+  - {code: psp, en: Filipino Sign Language (FSL), tl: Filipino Sign Language (FSL), aliases: [fsl, filipino sign language], sign: true, filter: true}
+  - {code: ase, en: American Sign Language (ASL), tl: American Sign Language (ASL), aliases: [asl, american sign language], sign: true, filter: true}
+
+# Labels that mean "comfortable mixing two languages". Stored as the base language plus codeSwitching.
+codeSwitching:
+  - {aliases: [taglish], code: tgl, mix: [tgl, eng]}
+  - {aliases: [bislish], code: ceb, mix: [ceb, eng]}

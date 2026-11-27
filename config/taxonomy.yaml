@@ -1,0 +1,323 @@
+# Controlled vocabularies and how each source's terms map onto them.
+# Labels: en is final; tl is a draft until a native speaker reviews it.
+# A mapping value is either a code (for the default field of that term group) or a map of field -> code(s).
+
+professions:
+  psychiatrist:
+    en: Psychiatrist
+    tl: Psychiatrist
+    clinical: true
+    prescribes: true
+    about_en: A medical doctor who can diagnose mental health conditions and prescribe medication.
+    about_tl: Isang doktor na kayang mag-diagnose ng kondisyon sa mental health at magreseta ng gamot.
+  psychologist:
+    en: Psychologist
+    tl: Psychologist
+    clinical: true
+    about_en: Trained in talk therapy and psychological testing. Does not prescribe medication.
+    about_tl: Sinanay sa talk therapy at psychological testing. Hindi nagrereseta ng gamot.
+  licensed_therapist:
+    en: Licensed therapist (LMFT, LCSW, LPC)
+    tl: Lisensyadong therapist (LMFT, LCSW, LPC)
+    clinical: true
+    about_en: A licensed therapist who helps through talk therapy.
+    about_tl: Isang lisensyadong therapist na tumutulong sa pamamagitan ng talk therapy.
+  counselor:
+    en: Counselor
+    tl: Counselor
+    clinical: true
+    about_en: Helps through counseling and talk therapy.
+    about_tl: Tumutulong sa pamamagitan ng counseling at talk therapy.
+  guidance_counselor:
+    en: Guidance counselor
+    tl: Guidance counselor
+    clinical: true
+    about_en: Helps through counseling, often in schools and workplaces.
+    about_tl: Tumutulong sa pamamagitan ng counseling, kadalasan sa paaralan at trabaho.
+  psychometrician:
+    en: Psychometrician
+    tl: Psychometrician
+    clinical: true
+    about_en: Gives and scores psychological tests, working with a psychologist.
+    about_tl: Nagbibigay at nagwawasto ng psychological tests, kasama ng isang psychologist.
+  social_worker:
+    en: Social worker
+    tl: Social worker
+    clinical: true
+    about_en: Helps with counseling and with practical needs such as housing, benefits and family services.
+    about_tl: Tumutulong sa counseling at sa mga praktikal na pangangailangan gaya ng tirahan, benepisyo at serbisyo sa pamilya.
+  psychotherapist:
+    en: Psychotherapist
+    tl: Psychotherapist
+    clinical: true
+    about_en: Provides talk therapy. Check their license, because the title is used in different ways.
+    about_tl: Nagbibigay ng talk therapy. Alamin ang kanilang lisensya, dahil iba-iba ang gamit ng titulong ito.
+  other_clinical:
+    en: Other clinician
+    tl: Ibang clinician
+    clinical: true
+  non_clinical:
+    en: Not a licensed mental health professional
+    tl: Hindi lisensyadong propesyonal sa mental health
+    clinical: false
+
+specialties:
+  general_psychiatry: {en: General psychiatry, tl: General psychiatry}
+  adult_psychiatry: {en: Adult psychiatry, tl: Psychiatry para sa adult}
+  child_adolescent_psychiatry: {en: Child and adolescent psychiatry, tl: Psychiatry para sa bata at teenager}
+  geriatric_psychiatry: {en: Psychiatry for older adults, tl: Psychiatry para sa nakatatanda}
+  addiction_psychiatry: {en: Addiction psychiatry, tl: Psychiatry para sa adiksyon}
+  consultation_liaison_psychiatry: {en: Consultation-liaison psychiatry, tl: Consultation-liaison psychiatry}
+  forensic_psychiatry: {en: Forensic psychiatry, tl: Forensic psychiatry}
+  community_psychiatry: {en: Community mental health (mhGAP-trained), tl: Community mental health (mhGAP-trained)}
+  neurology: {en: Neurology, tl: Neurology}
+  sleep_medicine: {en: Sleep medicine, tl: Sleep medicine}
+  clinical_psychology: {en: Clinical psychology, tl: Clinical psychology}
+  counseling_psychology: {en: Counseling psychology, tl: Counseling psychology}
+  assessment_psychology: {en: Psychological assessment, tl: Psychological assessment}
+  developmental_psychology: {en: Developmental psychology, tl: Developmental psychology}
+  educational_psychology: {en: Educational psychology, tl: Educational psychology}
+  io_psychology: {en: Industrial and organizational psychology, tl: Industrial and organizational psychology}
+  social_psychology: {en: Social psychology, tl: Social psychology}
+  child_psychology: {en: Child psychology, tl: Child psychology}
+  psychological_counseling: {en: Psychological counseling, tl: Psychological counseling}
+  developmental_assessment: {en: Developmental assessment, tl: Developmental assessment}
+  employment_testing: {en: Psychological testing for employment, tl: Psychological testing para sa trabaho}
+  legal_assessment: {en: Assessment for legal purposes, tl: Assessment para sa legal na layunin}
+  couples_counseling: {en: Couples counseling, tl: Couples counseling}
+  family_therapy: {en: Family therapy, tl: Family therapy}
+  group_therapy: {en: Group therapy, tl: Group therapy}
+  developmental_therapy: {en: Developmental therapy, tl: Developmental therapy}
+
+concerns:
+  stress: {en: Stress or burnout, tl: Stress o sobrang pagod}
+  sadness: {en: Sadness or feeling empty, tl: Lungkot o pakiramdam na walang laman}
+  anxiety: {en: Worry or panic, tl: Pag-aalala o panic}
+  family: {en: Family or relationship problems, tl: Problema sa pamilya o relasyon}
+  loneliness: {en: Loneliness or homesickness, tl: Pangungulila o homesickness}
+  grief: {en: Grief or loss, tl: Pagdadalamhati o pagkawala}
+  trauma: {en: Something frightening that happened (trauma), tl: Nakakatakot na pangyayari (trauma)}
+  substance_use: {en: Alcohol or drugs, tl: Alak o droga}
+  psychosis: {en: Confusing thoughts, or seeing or hearing things others do not, tl: Nakalilitong pag-iisip, o nakakakita o nakakarinig ng hindi napapansin ng iba}
+  child_development: {en: A child's development or behavior, tl: Paglaki o pag-uugali ng bata}
+  sleep: {en: Sleep problems, tl: Problema sa pagtulog}
+  talk: {en: I just want to talk to someone, tl: Gusto ko lang may makausap}
+
+populations:
+  children: {en: Children, tl: Mga bata}
+  adolescents: {en: Teenagers, tl: Mga teenager}
+  adults: {en: Adults, tl: Mga adult}
+  older_adults: {en: Older adults, tl: Mga nakatatanda}
+  couples: {en: Couples, tl: Magkapareha}
+  families: {en: Families, tl: Mga pamilya}
+  migrants_ofws: {en: Migrants and OFWs, tl: Mga migrante at OFW}
+  lgbtq: {en: LGBTQ+ people, tl: LGBTQ+}
+  plhiv: {en: People living with HIV, tl: Mga taong may HIV}
+
+approaches:
+  cbt: {en: Cognitive behavioral therapy (CBT), tl: Cognitive behavioral therapy (CBT)}
+  group: {en: Group sessions, tl: Group sessions}
+  family_systems: {en: Family systems therapy, tl: Family systems therapy}
+  ect: {en: Electroconvulsive therapy (ECT), tl: Electroconvulsive therapy (ECT)}
+
+formats:
+  video: {en: Video call, tl: Video call}
+  phone: {en: Phone, tl: Telepono}
+  text_chat: {en: Text or chat, tl: Text o chat}
+  in_person: {en: In person, tl: Personal na pagkikita}
+
+org_kinds:
+  hospital: {en: Hospital, tl: Ospital}
+  clinic: {en: Clinic, tl: Klinika}
+  facility: {en: Mental health facility, tl: Pasilidad para sa mental health}
+  government_health_office: {en: Government health office, tl: Tanggapang pangkalusugan ng gobyerno}
+  nonprofit: {en: Nonprofit, tl: Nonprofit}
+  foundation: {en: Foundation, tl: Foundation}
+  support_group: {en: Support group, tl: Support group}
+  crisis_hotline: {en: Crisis hotline, tl: Crisis hotline}
+  online_service: {en: Online service, tl: Online na serbisyo}
+  advocacy_group: {en: Advocacy group, tl: Advocacy group}
+
+services:
+  consultation: {en: Consultation, tl: Konsultasyon}
+  counseling_therapy: {en: Counseling or therapy, tl: Counseling o therapy}
+  medication: {en: Medication, tl: Gamot}
+  psychological_assessment: {en: Psychological assessment, tl: Psychological assessment}
+  training: {en: Training, tl: Pagsasanay}
+  information: {en: Information and education, tl: Impormasyon at edukasyon}
+  inpatient: {en: In-patient admission, tl: Pag-admit sa ospital}
+  drug_rehabilitation: {en: Drug rehabilitation, tl: Rehabilitasyon sa droga}
+  advocacy: {en: Advocacy, tl: Adbokasiya}
+  emergency: {en: Emergency services, tl: Serbisyong pang-emergency}
+  home_care: {en: Home or custodial care, tl: Pag-aalaga sa bahay o custodial care}
+  halfway_house: {en: Halfway house, tl: Halfway house}
+
+payment:
+  free: {en: Free, tl: Libre}
+  out_of_pocket: {en: Out of pocket, tl: Sariling bayad}
+  philhealth_accredited: {en: PhilHealth accredited, tl: Accredited ng PhilHealth}
+  hmo_accredited: {en: HMO accredited, tl: Accredited ng HMO}
+
+inclusivity:
+  plhiv_friendly: {en: Friendly to people living with HIV, tl: Bukas sa mga taong may HIV}
+  sex_positive: {en: Sex-positive, tl: Sex-positive}
+  lgbtqia_affirmative: {en: LGBTQIA+ affirming, tl: Tumatanggap sa LGBTQIA+}
+  persons_with_visual_impairment: {en: Accessible to people with visual impairment, tl: Accessible sa may kapansanan sa paningin}
+  deaf_inclusive: {en: Deaf-inclusive, tl: Bukas sa Deaf}
+
+delivery:
+  face_to_face: {en: Face to face, tl: Harapan}
+  hybrid: {en: Online and in person, tl: Online at harapan}
+  online: {en: Online, tl: Online}
+
+classification:
+  government: {en: Government, tl: Gobyerno}
+  private: {en: Private, tl: Pribado}
+  semi_private: {en: Semi-private, tl: Semi-pribado}
+  nonprofit: {en: Nonprofit, tl: Nonprofit}
+  foundation: {en: Foundation, tl: Foundation}
+
+mappings:
+  mentalhealthph:
+    category:
+      hospital: {kind: hospital}
+      facility: {kind: facility}
+      online-services-telemental-health: {kind: online_service, formats: video}
+      advocacy-group: {kind: advocacy_group}
+      support-group: {kind: support_group}
+      crisis-hotline: {kind: crisis_hotline}
+    services:
+      consultation: {services: consultation}
+      counseling-therapy: {services: counseling_therapy}
+      medication: {services: medication}
+      psychological-assessment: {services: psychological_assessment}
+      training: {services: training}
+      information-dissemination: {services: information}
+      in-patient-admission: {services: inpatient}
+      drug-rehabilitation: {services: drug_rehabilitation, concerns: substance_use}
+      advocacy-building: {services: advocacy}
+      emergency-services: {services: emergency}
+      home-care-custodial: {services: home_care}
+      half-way-house: {services: halfway_house}
+    specialization:
+      community-psychiatry-mh-gap-trained-facility: {specialties: community_psychiatry}
+      psychological-counseling: {specialties: psychological_counseling}
+      psychological-and-developmental-assessment: {specialties: [assessment_psychology, developmental_assessment]}
+      general-psychiatry: {specialties: general_psychiatry}
+      cognitive-behavioral-therapy: {approaches: cbt}
+      family-therapy: {specialties: family_therapy, populations: families, concerns: family}
+      group-therapy: {specialties: group_therapy, approaches: group}
+      psychological-testing-for-employment: {specialties: employment_testing}
+      couples-counseling: {specialties: couples_counseling, populations: couples, concerns: family}
+      psychological-assessment-for-legal-purposes: {specialties: legal_assessment}
+      addiction-psychiatry: {specialties: addiction_psychiatry, concerns: substance_use}
+      developmental-therapy: {specialties: developmental_therapy, populations: children, concerns: child_development}
+      neurology: {specialties: neurology}
+      adult-psychiatry: {specialties: adult_psychiatry, populations: adults}
+      consultation-liaison-psychiatry: {specialties: consultation_liaison_psychiatry}
+      geriatric-psychiatry: {specialties: geriatric_psychiatry, populations: older_adults}
+      forensic-psychiatry: {specialties: forensic_psychiatry}
+    classification:
+      government: {classification: government}
+      private: {classification: private}
+      semi-private: {classification: semi_private}
+      non-profit-organization: {classification: nonprofit}
+      foundation: {classification: foundation}
+    payment:
+      free: {payment: free}
+      out-of-pocket: {payment: out_of_pocket}
+      philhealth-accredited: {payment: philhealth_accredited}
+      hmo-accredited: {payment: hmo_accredited}
+    delivery:
+      face-to-face: {delivery: face_to_face, formats: in_person}
+      hybrid: {delivery: hybrid, formats: [in_person, video]}
+      online: {delivery: online, formats: video}
+    tags:
+      plhiv-friendly: {inclusivityTags: plhiv_friendly, populations: plhiv}
+      sex-positive: {inclusivityTags: sex_positive}
+      lgbtqia-affirmative: {inclusivityTags: lgbtqia_affirmative, populations: lgbtq}
+      persons-with-visual-impairment: {inclusivityTags: persons_with_visual_impairment}
+      deaf-inclusive: {inclusivityTags: deaf_inclusive}
+
+  breakyourstigma:
+    category:
+      psychiatrists-individual-practice: {entity: provider, profession: psychiatrist}
+      psychologists-individual-practice: {entity: provider, profession: psychologist}
+      psychologists-groups: {entity: organization, kind: clinic}
+      psychiatry-hospitals: {entity: organization, kind: hospital}
+    tags:
+      child-and-adolescent: {populations: [children, adolescents]}
+      child-and-adolescent-psychiatry: {specialties: child_adolescent_psychiatry, populations: [children, adolescents]}
+      child-psychiatrist: {specialties: child_adolescent_psychiatry, populations: children}
+      child-psychology: {specialties: child_psychology, populations: children}
+      adolescents: {populations: adolescents}
+      adults: {populations: adults}
+      adult-psychiatry: {specialties: adult_psychiatry, populations: adults}
+      couples: {specialties: couples_counseling, populations: couples, concerns: family}
+      lgbt-counseling: {populations: lgbtq}
+      substance-rehab: {concerns: substance_use}
+
+  ppa:
+    tags:
+      Psychiatry: {specialties: general_psychiatry}
+      Adult Psychiatry: {specialties: adult_psychiatry, populations: adults}
+      Adult Psychiatry ECT Provider: {specialties: adult_psychiatry, approaches: ect, populations: adults}
+      Child and Adolescent Psychiatry: {specialties: child_adolescent_psychiatry, populations: [children, adolescents]}
+      Addiction Psychiatry: {specialties: addiction_psychiatry, concerns: substance_use}
+      Consultation-Liaison Psychiatry: {specialties: consultation_liaison_psychiatry}
+      Geriatric Psychiatry: {specialties: geriatric_psychiatry, populations: older_adults}
+      Neurology: {specialties: neurology}
+      Sleep Medicine: {specialties: sleep_medicine, concerns: sleep}
+      Diplomate: {}
+      Fellow: {}
+      Life Fellow: {}
+
+  pap:
+    specialty:
+      ASSESSMENT PSYCHOLOGY: {specialties: assessment_psychology}
+      CLINICAL PSYCHOLOGY: {specialties: clinical_psychology}
+      COUNSELING PSYCHOLOGY: {specialties: counseling_psychology}
+      DEVELOPMENTAL PSYCHOLOGY: {specialties: developmental_psychology, populations: children}
+      EDUCATIONAL PSYCHOLOGY: {specialties: educational_psychology}
+      INDUSTRIAL & ORGANIZATIONAL PSYCHOLOGY: {specialties: io_psychology}
+      SOCIAL PSYCHOLOGY: {specialties: social_psychology}
+
+# Free-text specialty and concern phrases (from platforms such as Saya and TherapyRoute, and manual imports).
+# Matched case-insensitively as substrings.
+keywords:
+  anxiety: {concerns: anxiety}
+  panic: {concerns: anxiety}
+  ocd: {concerns: anxiety}
+  depress: {concerns: sadness}
+  mood: {concerns: sadness}
+  bipolar: {concerns: sadness}
+  grief: {concerns: grief}
+  loss: {concerns: grief}
+  trauma: {concerns: trauma}
+  ptsd: {concerns: trauma}
+  abuse: {concerns: trauma}
+  stress: {concerns: stress}
+  burnout: {concerns: stress}
+  relationship: {concerns: family}
+  family: {concerns: family, populations: families}
+  couple: {concerns: family, populations: couples, specialties: couples_counseling}
+  marriage: {concerns: family, populations: couples}
+  self-esteem: {concerns: stress}
+  life transition: {concerns: stress}
+  adhd: {concerns: child_development}
+  autism: {concerns: child_development}
+  child: {populations: children}
+  adolescent: {populations: adolescents}
+  teen: {populations: adolescents}
+  addiction: {concerns: substance_use}
+  substance: {concerns: substance_use}
+  alcohol: {concerns: substance_use}
+  sleep: {concerns: sleep}
+  lgbt: {populations: lgbtq}
+  cbt: {approaches: cbt}
+  cognitive behav: {approaches: cbt}
+  psychological assessment: {specialties: assessment_psychology}
+  diagnostic assessment: {specialties: assessment_psychology}
+  counseling: {specialties: psychological_counseling}
+  ofw: {populations: migrants_ofws}
+  migrant: {populations: migrants_ofws}

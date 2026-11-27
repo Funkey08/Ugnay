@@ -1,0 +1,264 @@
+# Sample US providers for the prototype. NOT REAL PEOPLE.
+# Every record here is loaded with listing.status "sample", the SAMPLE_LISTING flag, and a "Sample listing"
+# badge in the app. Phone numbers use the fictional 555-01xx range and emails use example.org.
+# County FIPS codes are looked up from data/reference/us_geo.json by state and county name.
+defaults:
+  country: US
+  description: Sample listing for the prototype. Not a real person.
+  languageEvidence: stated_by_source
+
+providers:
+  - key: sample-a
+    displayName: Sample Therapist A
+    profession: licensed_therapist
+    credentials: [LMFT]
+    languages: [Tagalog, English]
+    location: {state: CA, county: San Mateo County, city: Daly City}
+    formats: [video, in_person]
+    timezone: America/Los_Angeles
+    weekly: ["Mon 18:00-21:00", "Wed 18:00-21:00", "Thu 18:00-21:00"]
+    cost: {amountMin: 90, amountMax: 140, currency: USD, unit: session, slidingScale: true}
+    acceptingNewClients: true
+    licenses: [{jurisdiction: US-CA, type: LMFT}]
+    concerns: [family, stress, loneliness]
+    populations: [adults, families, migrants_ofws]
+    phone: "+1 650 555 0101"
+
+  - key: sample-b
+    displayName: Sample Therapist B
+    profession: psychologist
+    credentials: [PsyD]
+    languages: [Tagalog, Taglish, English]
+    location: {state: CA, county: San Francisco County, city: San Francisco}
+    formats: [video]
+    onlineOnly: true
+    timezone: America/Los_Angeles
+    weekly: ["Tue 17:00-20:00", "Thu 17:00-20:00", "Sat 10:00-14:00"]
+    cost: {amountMin: 180, amountMax: 180, currency: USD, unit: session}
+    acceptingNewClients: true
+    licenses: [{jurisdiction: US-CA, type: Psychologist}]
+    concerns: [anxiety, trauma, sadness]
+    populations: [adults]
+    approaches: [cbt]
+    phone: "+1 415 555 0102"
+
+  - key: sample-c
+    displayName: Sample Therapist C
+    profession: social_worker
+    credentials: [LCSW]
+    languages: [Ilocano, Tagalog, English]
+    location: {state: CA, county: Solano County, city: Vallejo}
+    formats: [phone, video]
+    timezone: America/Los_Angeles
+    weekly: ["Sun 13:00-17:00", "Wed 18:00-21:00"]
+    cost: {amountMin: 60, amountMax: 100, currency: USD, unit: session, slidingScale: true, insuranceAccepted: [Medi-Cal]}
+    acceptingNewClients: true
+    licenses: [{jurisdiction: US-CA, type: LCSW}]
+    concerns: [family, stress, grief, loneliness]
+    populations: [adults, older_adults, families, migrants_ofws]
+    phone: "+1 707 555 0103"
+
+  - key: sample-d
+    displayName: Sample Psychiatrist D
+    profession: psychiatrist
+    credentials: [MD]
+    languages: [Tagalog, English]
+    location: {state: CA, county: Los Angeles County, city: Los Angeles}
+    formats: [video, in_person]
+    timezone: America/Los_Angeles
+    weekly: ["Mon 09:00-17:00", "Wed 09:00-17:00"]
+    cost: {amountMin: 300, amountMax: 300, currency: USD, unit: consultation}
+    acceptingNewClients: false
+    licenses: [{jurisdiction: US-CA, type: Physician and surgeon}]
+    specialties: [general_psychiatry, adult_psychiatry]
+    concerns: [sadness, anxiety, psychosis, sleep]
+    populations: [adults]
+    phone: "+1 213 555 0104"
+
+  - key: sample-e
+    displayName: Sample Therapist E
+    profession: licensed_therapist
+    credentials: [LPCC]
+    languages: [Cebuano, Tagalog, English]
+    location: {state: CA, county: Los Angeles County, city: Los Angeles}
+    formats: [text_chat, video]
+    onlineOnly: true
+    timezone: America/Los_Angeles
+    weekly: ["Tue 19:00-22:00", "Fri 18:00-21:00"]
+    cost: {amountMin: 75, amountMax: 75, currency: USD, unit: session}
+    acceptingNewClients: true
+    licenses: [{jurisdiction: US-CA, type: LPCC}]
+    concerns: [stress, grief, sadness]
+    populations: [adults, migrants_ofws]
+    accessibility: {textBasedSessions: true}
+    phone: "+1 310 555 0105"
+
+  - key: sample-f
+    displayName: Sample Therapist F
+    profession: licensed_therapist
+    credentials: [LMFT]
+    languages: [Tagalog, English]
+    location: {state: CA, county: San Diego County, city: San Diego}
+    formats: [in_person, video]
+    timezone: America/Los_Angeles
+    weekly: ["Sat 09:00-13:00", "Thu 17:00-20:00"]
+    cost: {amountMin: 120, amountMax: 120, currency: USD, unit: session}
+    acceptingNewClients: true
+    licenses: [{jurisdiction: US-CA, type: LMFT}]
+    specialties: [couples_counseling, family_therapy]
+    concerns: [family]
+    populations: [couples, families]
+    phone: "+1 619 555 0106"
+
+  - key: sample-g
+    displayName: Sample Psychologist G
+    profession: psychologist
+    credentials: [PhD]
+    languages: [Tagalog, Kapampangan, English]
+    location: {state: NV, county: Clark County, city: Las Vegas}
+    formats: [video]
+    onlineOnly: true
+    timezone: America/Los_Angeles
+    weekly: ["Mon 17:30-20:30", "Tue 17:30-20:30"]
+    cost: {amountMin: 150, amountMax: 150, currency: USD, unit: session}
+    acceptingNewClients: true
+    licenses: [{jurisdiction: US-NV, type: Psychologist}]
+    concerns: [trauma, anxiety]
+    populations: [adults]
+    phone: "+1 702 555 0107"
+
+  - key: sample-h
+    displayName: Sample Therapist H
+    profession: social_worker
+    credentials: [LCSW]
+    languages: [Tagalog, English]
+    location: {state: TX, county: Harris County, city: Houston}
+    formats: [video, phone]
+    timezone: America/Chicago
+    weekly: ["Mon 18:00-21:00", "Thu 18:00-21:00", "Sun 14:00-17:00"]
+    cost: {amountMin: 80, amountMax: 120, currency: USD, unit: session, slidingScale: true}
+    acceptingNewClients: true
+    licenses: [{jurisdiction: US-TX, type: LCSW}]
+    concerns: [stress, family, loneliness]
+    populations: [adults, migrants_ofws]
+    phone: "+1 713 555 0108"
+
+  - key: sample-i
+    displayName: Sample Therapist I
+    profession: licensed_therapist
+    credentials: [LMFT]
+    languages: [Ilocano, Tagalog, English]
+    location: {state: HI, county: Honolulu County, city: Honolulu}
+    formats: [in_person, video]
+    timezone: Pacific/Honolulu
+    weekly: ["Tue 16:00-19:00", "Sat 09:00-12:00"]
+    cost: {amountMin: 110, amountMax: 110, currency: USD, unit: session}
+    acceptingNewClients: true
+    licenses: [{jurisdiction: US-HI, type: LMFT}]
+    concerns: [family, grief]
+    populations: [adults, families, older_adults]
+    phone: "+1 808 555 0109"
+
+  - key: sample-j
+    displayName: Sample Psychiatrist J
+    profession: psychiatrist
+    credentials: [MD]
+    languages: [Tagalog, English]
+    location: {state: WA, county: King County, city: Seattle}
+    formats: [video]
+    onlineOnly: true
+    timezone: America/Los_Angeles
+    weekly: ["Wed 08:00-16:00", "Fri 08:00-16:00"]
+    cost: {amountMin: 280, amountMax: 280, currency: USD, unit: consultation}
+    acceptingNewClients: true
+    licenses: [{jurisdiction: US-WA, type: Physician}]
+    specialties: [general_psychiatry]
+    concerns: [sadness, sleep, anxiety]
+    populations: [adults]
+    phone: "+1 206 555 0110"
+
+  - key: sample-k
+    displayName: Sample Therapist K
+    profession: licensed_therapist
+    credentials: [LCPC]
+    languages: [Hiligaynon, Tagalog, English]
+    location: {state: IL, county: Cook County, city: Chicago}
+    formats: [video, phone]
+    timezone: America/Chicago
+    weekly: ["Mon 19:00-21:00", "Wed 19:00-21:00"]
+    cost: {amountMin: 95, amountMax: 95, currency: USD, unit: session}
+    acceptingNewClients: true
+    licenses: [{jurisdiction: US-IL, type: LCPC}]
+    concerns: [stress, anxiety, loneliness]
+    populations: [adults, migrants_ofws]
+    phone: "+1 312 555 0111"
+
+  - key: sample-l
+    displayName: Sample Psychologist L
+    profession: psychologist
+    credentials: [PsyD]
+    languages: [Tagalog, Taglish, English]
+    location: {state: NY, county: Queens County, city: Queens}
+    formats: [video, in_person]
+    timezone: America/New_York
+    weekly: ["Tue 15:00-19:00", "Sat 10:00-13:00"]
+    cost: {amountMin: 200, amountMax: 200, currency: USD, unit: session}
+    acceptingNewClients: true
+    licenses: [{jurisdiction: US-NY, type: Psychologist}]
+    specialties: [child_psychology]
+    concerns: [child_development, anxiety]
+    populations: [children, adolescents, families]
+    phone: "+1 718 555 0112"
+
+  - key: sample-m
+    displayName: Sample Therapist M
+    profession: social_worker
+    credentials: [LCSW]
+    languages: [Tagalog, English]
+    location: {state: NJ, county: Hudson County, city: Jersey City}
+    formats: [text_chat, video]
+    onlineOnly: true
+    timezone: America/New_York
+    weekly: ["Mon 18:30-21:30", "Thu 18:30-21:30"]
+    cost: {amountMin: 70, amountMax: 110, currency: USD, unit: session, slidingScale: true}
+    acceptingNewClients: true
+    licenses: [{jurisdiction: US-NJ, type: LCSW}]
+    concerns: [loneliness, stress, sadness]
+    populations: [adults, migrants_ofws]
+    accessibility: {textBasedSessions: true}
+    phone: "+1 201 555 0113"
+
+  - key: sample-n
+    displayName: Sample Therapist N
+    profession: licensed_therapist
+    credentials: [LMFT]
+    languages: [American Sign Language, English, Tagalog]
+    location: {state: CA, county: San Mateo County, city: Daly City}
+    formats: [video, text_chat]
+    onlineOnly: true
+    timezone: America/Los_Angeles
+    weekly: ["Tue 18:00-21:00", "Sat 10:00-13:00"]
+    cost: {amountMin: 100, amountMax: 100, currency: USD, unit: session, slidingScale: true}
+    acceptingNewClients: true
+    licenses: [{jurisdiction: US-CA, type: LMFT}]
+    concerns: [stress, family, sadness]
+    populations: [adults]
+    accessibility: {signLanguages: [ase], textBasedSessions: true, captionedVideo: true, deafInclusive: true}
+    phone: "+1 650 555 0114"
+
+  - key: sample-o
+    displayName: Sample Psychiatrist O
+    profession: psychiatrist
+    credentials: [MD]
+    languages: [Tagalog, English]
+    location: {state: CA, county: San Francisco County, city: San Francisco}
+    formats: [video, in_person]
+    timezone: America/Los_Angeles
+    weekly: ["Thu 13:00-18:00"]
+    cost: {amountMin: 320, amountMax: 320, currency: USD, unit: consultation}
+    acceptingNewClients: true
+    licenses: [{jurisdiction: US-CA, type: Physician and surgeon}]
+    specialties: [child_adolescent_psychiatry]
+    concerns: [child_development, anxiety, sadness]
+    populations: [children, adolescents]
+    phone: "+1 415 555 0115"

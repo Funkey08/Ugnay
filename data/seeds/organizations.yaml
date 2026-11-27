@@ -1,0 +1,11 @@
+# Organizations added by hand, with their source pages.
+organizations:
+  - key: pmha
+    displayName: Philippine Mental Health Association
+    kind: nonprofit
+    classification: nonprofit
+    description: A national nonprofit that provides mental health services through education, advocacy, intervention and research.
+    website: https://www.pmha.org.ph/
+    country: PH
+    sources:
+      - https://www.pmha.org.ph/

@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ugnay-pipeline"
+version = "0.1.0"
+description = "Data pipeline for the Ugnay prototype: collect, clean, match and publish mental health providers."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "httpx>=0.27",
+  "beautifulsoup4>=4.12",
+  "lxml>=5",
+  "pydantic>=2.6",
+  "rapidfuzz>=3.6",
+  "phonenumbers>=8.13",
+  "Unidecode>=1.3",
+  "python-dateutil>=2.9",
+  "PyYAML>=6",
+  "typer>=0.12",
+  "google-cloud-firestore>=2.16",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+ugnay = "ugnay.cli:app"
+
+[tool.setuptools.packages.find]
+include = ["ugnay*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

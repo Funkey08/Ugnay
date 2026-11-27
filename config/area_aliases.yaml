@@ -1,0 +1,35 @@
+# Well-known place names that are not PSGC units (or that sources use loosely), mapped to the unit that
+# contains them. Matched as whole words in addresses. "city" uses PSGC names from data/reference/psgc_ph.json.
+philippines:
+  - {names: [metro manila, ncr, national capital region], region: NCR}
+  - {names: [ortigas, ortigas center], city: City of Pasig}
+  - {names: [alabang, filinvest city], city: City of Muntinlupa}
+  - {names: [bgc, bonifacio global city, fort bonifacio, global city], city: City of Taguig}
+  - {names: [cubao, diliman, eastwood, katipunan, novaliches, fairview, commonwealth], city: Quezon City}
+  - {names: [qc], city: Quezon City}
+  - {names: [greenhills], city: City of San Juan}
+  - {names: [rockwell, legaspi village, salcedo village, makati cbd], city: City of Makati}
+  - {names: [sta mesa, santa mesa], city: City of Manila, sublocality: Santa Mesa}
+  - {names: [sta cruz manila, santa cruz manila], city: City of Manila, sublocality: Santa Cruz}
+  - {names: [taft avenue manila, ermita], city: City of Manila, sublocality: Ermita}
+  - {names: [new manila], city: Quezon City}
+  - {names: [baguio], city: City of Baguio}
+  - {names: [cagayan de oro, cdo], city: City of Cagayan De Oro}
+  - {names: [ozamiz], city: City of Ozamiz}
+  - {names: [dagupan], city: City of Dagupan}
+  - {names: [cabanatuan], city: City of Cabanatuan}
+  - {names: [butuan], city: City of Butuan}
+  - {names: [pagadian], city: City of Pagadian}
+  - {names: [naga], city: City of Naga, province: Camarines Sur}
+  - {names: [lucena], city: City of Lucena}
+  - {names: [las pinas], city: City of Las Pinas}
+  - {names: [paranaque], city: City of Paranaque}
+  - {names: [general santos, gensan], city: City of General Santos}
+
+# Places abroad that appear in Philippine sources (some members practice overseas).
+abroad:
+  - {names: [phoenix], country: US, admin1: AZ, locality: Phoenix}
+  - {names: [arizona, az], country: US, admin1: AZ}
+  - {names: [california], country: US, admin1: CA}
+  - {names: [canada], country: CA}
+  - {names: [usa, united states, u.s.a.], country: US}

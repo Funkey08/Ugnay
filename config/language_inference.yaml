@@ -1,0 +1,32 @@
+# Reviewable rules that suggest languages a clinician probably speaks, from where they practice.
+# Every suggestion is stored with evidence "inferred" and shown as "likely", never as fact.
+# Names must match data/reference/psgc_ph.json (regions by PSGC name, provinces and cities by name).
+
+# Any clinician practicing in the Philippines.
+default:
+  id: ph_default
+  languages: [eng, fil]
+
+regions:
+  - {id: region_ilocos, region: Ilocos Region, languages: [ilo]}
+  - {id: region_cagayan_valley, region: Cagayan Valley, languages: [ilo]}
+  - {id: region_car, region: CAR, languages: [ilo]}
+  - {id: region_bicol, region: Bicol Region, languages: [bcl]}
+  - {id: region_western_visayas, region: Western Visayas, languages: [hil]}
+  - {id: region_central_visayas, region: Central Visayas, languages: [ceb]}
+  - {id: region_eastern_visayas, region: Eastern Visayas, languages: [war]}
+  - {id: region_zamboanga_peninsula, region: Zamboanga Peninsula, languages: [ceb]}
+  - {id: region_northern_mindanao, region: Northern Mindanao, languages: [ceb]}
+  - {id: region_davao, region: Davao Region, languages: [ceb]}
+  - {id: region_soccsksargen, region: SOCCSKSARGEN, languages: [hil, ceb]}
+  - {id: region_caraga, region: Caraga, languages: [ceb]}
+
+provinces:
+  - {id: province_pangasinan, province: Pangasinan, languages: [pag]}
+  - {id: province_pampanga, province: Pampanga, languages: [pam]}
+  - {id: province_sulu, province: Sulu, languages: [tsg]}
+  - {id: province_lanao_del_sur, province: Lanao Del Sur, languages: [mrw]}
+  - {id: province_maguindanao, province: Maguindanao, languages: [mdh]}
+
+cities:
+  - {id: city_zamboanga, city: City of Zamboanga, languages: [cbk]}

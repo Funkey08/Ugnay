@@ -1,0 +1,121 @@
+# Source registry.
+#   enabled             turns a collector on or off.
+#   termsReviewed       set to true only by a person who has read the site's terms of use.
+#   requiresTermsReview the collector refuses to run until termsReviewed is true.
+#   neverFetch          the pipeline must never request this site (its terms forbid scripts).
+# Field trust (which source wins for which kind of field) is in the "trust" section at the bottom.
+sources:
+  - id: team
+    name: Ugnay team verification
+    url: null
+    kind: team
+    access: manual
+    notes: Facts a team member confirmed by phone, email, website or in person, recorded in the review console or data/imports/verifications.csv.
+
+  - id: ppa
+    name: Philippine Psychiatric Association directory
+    url: https://philippinepsychiatricassociation.org/all-listings/
+    kind: association
+    access: api
+    enabled: true
+    robotsCheckedAt: 2026-11-27
+    notes: WordPress REST API (Directorist plugin) for the roster; profile pages for address and phone.
+
+  - id: mentalhealthph
+    name: MentalHealthPH directory
+    url: https://mentalhealthph.org/directory/
+    kind: curated_directory
+    access: api
+    enabled: true
+    robotsCheckedAt: 2026-11-27
+    notes: Yves co-founded MentalHealthPH. If an export is placed in data/imports/mentalhealthph/, it replaces the scrape.
+
+  - id: pap
+    name: Psychological Association of the Philippines, certified specialists
+    url: https://www.pap.ph/certified
+    kind: association
+    access: html
+    enabled: true
+    robotsCheckedAt: 2026-11-27
+
+  - id: breakyourstigma
+    name: Break Your Stigma directory
+    url: https://www.breakyourstigma.com/directory/
+    kind: community_directory
+    access: api
+    enabled: true
+    robotsCheckedAt: 2026-11-27
+    notes: Most listings were last updated in 2021.
+
+  - id: therapyroute
+    name: TherapyRoute (Philippines)
+    url: https://www.therapyroute.com/therapists/philippines
+    kind: booking_platform
+    access: html
+    enabled: false
+    termsReviewed: false
+    requiresTermsReview: true
+    robotsCheckedAt: 2026-11-27
+    notes: Lists languages per therapist. Disabled until someone reads its terms of use.
+
+  - id: saya
+    name: Saya online psychologists
+    url: https://talksaya.com/online-psychologist-philippines
+    kind: booking_platform
+    access: html
+    enabled: false
+    termsReviewed: false
+    requiresTermsReview: true
+    robotsCheckedAt: 2026-11-27
+    notes: Publishes each psychologist's languages in structured data. Disabled until someone reads its terms of use; a partnership is better.
+
+  - id: pscap
+    name: Philippine Society for Child and Adolescent Psychiatry
+    url: https://pscap.org.ph/all-listings/
+    kind: association
+    access: manual
+    enabled: false
+    notes: The directory page showed an unrendered placeholder in November 2026. Import a list through data/imports/pscap_manual.csv.
+
+  - id: manual_nowserving
+    name: NowServing (hand-entered)
+    url: https://nowserving.ph/psychology/
+    kind: booking_platform
+    access: manual
+    neverFetch: true
+    notes: Never fetched by code; its terms say "You will not use robots or scripts with the Website". Hand-entered rows only.
+
+  - id: manual_pscap
+    name: PSCAP (hand-entered)
+    url: https://pscap.org.ph/
+    kind: association
+    access: manual
+
+  - id: manual_other
+    name: Other hand-entered listings
+    url: null
+    kind: manual
+    access: manual
+
+  - id: seed
+    name: Ugnay seed file
+    url: null
+    kind: seed
+    access: manual
+    notes: Resources, organizations and clearly labeled sample providers maintained in data/seeds/.
+
+  - id: inference
+    name: Ugnay language inference rules
+    url: null
+    kind: rule
+    access: manual
+    notes: Suggests likely languages from where a clinician practices. Always shown as "likely".
+
+# Field trust: lower position wins when evidence levels tie. Evidence always comes first
+# (verified, then self_reported, then stated_by_source, then inferred).
+trust:
+  identity: [team, ppa, pap, manual_nowserving, manual_pscap, mentalhealthph, saya, therapyroute, breakyourstigma, manual_other, seed]
+  contact: [team, manual_nowserving, saya, therapyroute, mentalhealthph, ppa, breakyourstigma, manual_pscap, pap, manual_other, seed]
+  practice: [manual_nowserving, saya, therapyroute, team, manual_pscap, manual_other, mentalhealthph, ppa, breakyourstigma, pap, seed]
+  organization: [mentalhealthph, team, breakyourstigma, ppa, manual_other, seed]
+  languages: [team, saya, therapyroute, manual_nowserving, manual_pscap, manual_other, seed, inference]
