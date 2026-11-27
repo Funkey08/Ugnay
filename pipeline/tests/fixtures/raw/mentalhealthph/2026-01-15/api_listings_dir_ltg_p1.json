@@ -1,0 +1,222 @@
+[
+ {
+  "id": 8001,
+  "slug": "bayanihan-general-hospital",
+  "link": "https://mentalhealthph.org/directory/listing/bayanihan-general-hospital/",
+  "title": {
+   "rendered": "Bayanihan General Hospital"
+  },
+  "modified": "2025-10-01T08:00:00",
+  "class_list": [
+   "post-8001",
+   "listings_dir_ltg",
+   "type-listings_dir_ltg",
+   "status-publish",
+   "hentry",
+   "listings_dir_cat-hospital",
+   "listings_dct_classification-government",
+   "listings_dct_services-consultation",
+   "listings_dct_services-medication",
+   "listings_dct_services-in-patient-admission",
+   "listings_dct_payment-free",
+   "listings_dct_payment-philhealth-accredited",
+   "listings_dct_delivery-face-to-face",
+   "listings_dct_mhpss-level-4-specialised-mental-health-care",
+   "listings_dct_specialization-general-psychiatry"
+  ]
+ },
+ {
+  "id": 8002,
+  "slug": "kalinaw-wellness-clinic",
+  "link": "https://mentalhealthph.org/directory/listing/kalinaw-wellness-clinic/",
+  "title": {
+   "rendered": "Kalinaw Wellness Clinic"
+  },
+  "modified": "2025-09-01T08:00:00",
+  "class_list": [
+   "post-8002",
+   "listings_dir_ltg",
+   "type-listings_dir_ltg",
+   "status-publish",
+   "hentry",
+   "listings_dir_cat-facility",
+   "listings_dct_classification-private",
+   "listings_dct_services-counseling-therapy",
+   "listings_dct_services-psychological-assessment",
+   "listings_dct_payment-out-of-pocket",
+   "listings_dct_delivery-hybrid",
+   "listings_dct_tags-lgbtqia-affirmative",
+   "listings_dct_specialization-cognitive-behavioral-therapy",
+   "listings_dct_mhpss-level-3-psychological-support"
+  ]
+ },
+ {
+  "id": 8003,
+  "slug": "kalinaw-wellness-clinic-2",
+  "link": "https://mentalhealthph.org/directory/listing/kalinaw-wellness-clinic-2/",
+  "title": {
+   "rendered": "Kalinaw Wellness Clinic"
+  },
+  "modified": "2024-03-01T08:00:00",
+  "class_list": [
+   "post-8003",
+   "listings_dir_ltg",
+   "type-listings_dir_ltg",
+   "status-publish",
+   "hentry",
+   "listings_dir_cat-facility",
+   "listings_dct_classification-private",
+   "listings_dct_payment-out-of-pocket",
+   "listings_dct_delivery-hybrid"
+  ]
+ },
+ {
+  "id": 8004,
+  "slug": "hope-line-example",
+  "link": "https://mentalhealthph.org/directory/listing/hope-line-example/",
+  "title": {
+   "rendered": "Hope Line Example"
+  },
+  "modified": "2025-12-01T08:00:00",
+  "class_list": [
+   "post-8004",
+   "listings_dir_ltg",
+   "type-listings_dir_ltg",
+   "status-publish",
+   "hentry",
+   "listings_dir_cat-crisis-hotline",
+   "listings_dct_classification-non-profit-organization",
+   "listings_dct_payment-free",
+   "listings_dct_delivery-online"
+  ]
+ },
+ {
+  "id": 8005,
+  "slug": "samahan-support-circle",
+  "link": "https://mentalhealthph.org/directory/listing/samahan-support-circle/",
+  "title": {
+   "rendered": "Samahan Support Circle"
+  },
+  "modified": "2025-11-11T08:00:00",
+  "class_list": [
+   "post-8005",
+   "listings_dir_ltg",
+   "type-listings_dir_ltg",
+   "status-publish",
+   "hentry",
+   "listings_dir_cat-support-group",
+   "listings_dct_payment-free",
+   "listings_dct_delivery-online"
+  ]
+ },
+ {
+  "id": 8006,
+  "slug": "sugbo-mind-clinic",
+  "link": "https://mentalhealthph.org/directory/listing/sugbo-mind-clinic/",
+  "title": {
+   "rendered": "Sugbo Mind Clinic"
+  },
+  "modified": "2025-08-08T08:00:00",
+  "class_list": [
+   "post-8006",
+   "listings_dir_ltg",
+   "type-listings_dir_ltg",
+   "status-publish",
+   "hentry",
+   "listings_dir_cat-facility",
+   "listings_dct_classification-private",
+   "listings_dct_services-consultation",
+   "listings_dct_services-medication",
+   "listings_dct_payment-out-of-pocket",
+   "listings_dct_delivery-face-to-face"
+  ]
+ },
+ {
+  "id": 8007,
+  "slug": "tahanan-rural-health-unit",
+  "link": "https://mentalhealthph.org/directory/listing/tahanan-rural-health-unit/",
+  "title": {
+   "rendered": "Tahanan Rural Health Unit"
+  },
+  "modified": "2025-05-05T08:00:00",
+  "class_list": [
+   "post-8007",
+   "listings_dir_ltg",
+   "type-listings_dir_ltg",
+   "status-publish",
+   "hentry",
+   "listings_dir_cat-hospital",
+   "listings_dct_classification-government",
+   "listings_dct_services-consultation",
+   "listings_dct_payment-free",
+   "listings_dct_delivery-face-to-face",
+   "listings_dct_tags-deaf-inclusive",
+   "listings_dct_specialization-community-psychiatry-mh-gap-trained-facility"
+  ]
+ },
+ {
+  "id": 8008,
+  "slug": "kapayapaan-online-counseling",
+  "link": "https://mentalhealthph.org/directory/listing/kapayapaan-online-counseling/",
+  "title": {
+   "rendered": "Kapayapaan Online Counseling"
+  },
+  "modified": "2025-12-12T08:00:00",
+  "class_list": [
+   "post-8008",
+   "listings_dir_ltg",
+   "type-listings_dir_ltg",
+   "status-publish",
+   "hentry",
+   "listings_dir_cat-online-services-telemental-health",
+   "listings_dct_classification-private",
+   "listings_dct_services-counseling-therapy",
+   "listings_dct_payment-out-of-pocket",
+   "listings_dct_delivery-online"
+  ]
+ },
+ {
+  "id": 8009,
+  "slug": "lumang-klinika-center",
+  "link": "https://mentalhealthph.org/directory/listing/lumang-klinika-center/",
+  "title": {
+   "rendered": "Lumang Klinika Center"
+  },
+  "modified": "2023-01-10T08:00:00",
+  "class_list": [
+   "post-8009",
+   "listings_dir_ltg",
+   "type-listings_dir_ltg",
+   "status-publish",
+   "hentry",
+   "listings_dir_cat-facility",
+   "listings_dct_classification-private",
+   "listings_dct_services-consultation",
+   "listings_dct_payment-out-of-pocket",
+   "listings_dct_delivery-face-to-face"
+  ]
+ },
+ {
+  "id": 8010,
+  "slug": "example-medical-center",
+  "link": "https://mentalhealthph.org/directory/listing/example-medical-center/",
+  "title": {
+   "rendered": "Example Medical Center"
+  },
+  "modified": "2025-10-20T08:00:00",
+  "class_list": [
+   "post-8010",
+   "listings_dir_ltg",
+   "type-listings_dir_ltg",
+   "status-publish",
+   "hentry",
+   "listings_dir_cat-hospital",
+   "listings_dct_classification-private",
+   "listings_dct_services-consultation",
+   "listings_dct_services-medication",
+   "listings_dct_payment-out-of-pocket",
+   "listings_dct_payment-hmo-accredited",
+   "listings_dct_delivery-hybrid"
+  ]
+ }
+]

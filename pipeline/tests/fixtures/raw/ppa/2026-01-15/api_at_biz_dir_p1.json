@@ -1,0 +1,253 @@
+[
+ {
+  "id": 9001,
+  "slug": "dela-cruz-juan-santos",
+  "link": "https://philippinepsychiatricassociation.org/psychiatrist/dela-cruz-juan-santos/",
+  "title": {
+   "rendered": "Dela Cruz, Juan Santos"
+  },
+  "modified": "2026-01-10T09:00:00",
+  "content": {
+   "rendered": "<p><strong>CLINIC AFFILIATIONS</strong></p>\n<p>Kalinaw Wellness Clinic<br />\n12 Mabini Street, Barangay Example, Quezon City<br />\n0900 000 0101</p>\n<p><strong>HOSPITAL AFFILIATIONS</strong></p>\n<p>Bayanihan General Hospital; Example Medical Center<br />\n(02) 8000 0102</p>",
+   "protected": false
+  },
+  "at_biz_dir-location": [
+   101
+  ],
+  "at_biz_dir-tags": [
+   201
+  ],
+  "at_biz_dir-category": [
+   301
+  ]
+ },
+ {
+  "id": 9002,
+  "slug": "maria-clara-r-reyes-santos",
+  "link": "https://philippinepsychiatricassociation.org/psychiatrist/maria-clara-r-reyes-santos/",
+  "title": {
+   "rendered": "Maria Clara R. Reyes-Santos"
+  },
+  "modified": "2025-11-02T09:00:00",
+  "content": {
+   "rendered": "<p><strong>CLINIC AFFILIATIONS</strong></p>\n<p>Example Medical Center<br />\nSuite 300, Ayala Avenue, Makati City<br />\n(02) 8000 0110</p>",
+   "protected": false
+  },
+  "at_biz_dir-location": [
+   102
+  ],
+  "at_biz_dir-tags": [
+   203
+  ],
+  "at_biz_dir-category": [
+   302
+  ]
+ },
+ {
+  "id": 9003,
+  "slug": "maria-c-santos",
+  "link": "https://philippinepsychiatricassociation.org/psychiatrist/maria-c-santos/",
+  "title": {
+   "rendered": "Maria C. Santos"
+  },
+  "modified": "2024-05-20T09:00:00",
+  "content": {
+   "rendered": "",
+   "protected": false
+  },
+  "at_biz_dir-location": [
+   102
+  ],
+  "at_biz_dir-tags": [],
+  "at_biz_dir-category": [
+   301
+  ]
+ },
+ {
+  "id": 9004,
+  "slug": "ramon-b-villanueva",
+  "link": "https://philippinepsychiatricassociation.org/psychiatrist/ramon-b-villanueva/",
+  "title": {
+   "rendered": "Ramon B. Villanueva"
+  },
+  "modified": "2025-08-01T09:00:00",
+  "content": {
+   "rendered": "<p><strong>CLINIC AFFILIATIONS</strong></p>\n<p>Sugbo Mind Clinic<br />\nOsmena Boulevard, Cebu City<br />\n(032) 000 0120</p>",
+   "protected": false
+  },
+  "at_biz_dir-location": [
+   103
+  ],
+  "at_biz_dir-tags": [
+   201
+  ],
+  "at_biz_dir-category": [
+   303
+  ]
+ },
+ {
+  "id": 9005,
+  "slug": "ligaya-p-bautista",
+  "link": "https://philippinepsychiatricassociation.org/psychiatrist/ligaya-p-bautista/",
+  "title": {
+   "rendered": "Ligaya P. Bautista"
+  },
+  "modified": "2025-09-15T09:00:00",
+  "content": {
+   "rendered": "",
+   "protected": false
+  },
+  "at_biz_dir-location": [
+   104
+  ],
+  "at_biz_dir-tags": [
+   202
+  ],
+  "at_biz_dir-category": [
+   301
+  ]
+ },
+ {
+  "id": 9006,
+  "slug": "andres-m-aquino",
+  "link": "https://philippinepsychiatricassociation.org/psychiatrist/andres-m-aquino/",
+  "title": {
+   "rendered": "Andres M. Aquino"
+  },
+  "modified": "2026-01-05T09:00:00",
+  "content": {
+   "rendered": "",
+   "protected": false
+  },
+  "at_biz_dir-location": [
+   105
+  ],
+  "at_biz_dir-tags": [],
+  "at_biz_dir-category": [
+   304
+  ]
+ },
+ {
+  "id": 9007,
+  "slug": "teresa-q-lim",
+  "link": "https://philippinepsychiatricassociation.org/psychiatrist/teresa-q-lim/",
+  "title": {
+   "rendered": "Teresa Q. Lim"
+  },
+  "modified": "2025-10-10T09:00:00",
+  "content": {
+   "rendered": "",
+   "protected": false
+  },
+  "at_biz_dir-location": [
+   106
+  ],
+  "at_biz_dir-tags": [
+   201
+  ],
+  "at_biz_dir-category": [
+   301
+  ]
+ },
+ {
+  "id": 9008,
+  "slug": "ramos-paolo-gabriel-diaz",
+  "link": "https://philippinepsychiatricassociation.org/psychiatrist/ramos-paolo-gabriel-diaz/",
+  "title": {
+   "rendered": "Ramos, Paolo Gabriel Diaz"
+  },
+  "modified": "2025-12-01T09:00:00",
+  "content": {
+   "rendered": "",
+   "protected": false
+  },
+  "at_biz_dir-location": [
+   107
+  ],
+  "at_biz_dir-tags": [],
+  "at_biz_dir-category": [
+   305
+  ]
+ },
+ {
+  "id": 9009,
+  "slug": "bernadette-s-lopez",
+  "link": "https://philippinepsychiatricassociation.org/psychiatrist/bernadette-s-lopez/",
+  "title": {
+   "rendered": "Bernadette S. Lopez"
+  },
+  "modified": "2025-07-07T09:00:00",
+  "content": {
+   "rendered": "",
+   "protected": false
+  },
+  "at_biz_dir-location": [
+   108,
+   109
+  ],
+  "at_biz_dir-tags": [
+   203
+  ],
+  "at_biz_dir-category": [
+   301
+  ]
+ },
+ {
+  "id": 9010,
+  "slug": "carmela-t-domingo",
+  "link": "https://philippinepsychiatricassociation.org/psychiatrist/carmela-t-domingo/",
+  "title": {
+   "rendered": "Carmela T. Domingo"
+  },
+  "modified": "2025-06-30T09:00:00",
+  "content": {
+   "rendered": "",
+   "protected": false
+  },
+  "at_biz_dir-location": [],
+  "at_biz_dir-tags": [],
+  "at_biz_dir-category": [
+   302
+  ]
+ },
+ {
+  "id": 9011,
+  "slug": "ramon-b-villanueva",
+  "link": "https://philippinepsychiatricassociation.org/psychiatrist/ramon-b-villanueva/",
+  "title": {
+   "rendered": "Ramon B. Villanueva"
+  },
+  "modified": "2023-02-01T09:00:00",
+  "content": {
+   "rendered": "",
+   "protected": false
+  },
+  "at_biz_dir-location": [
+   103
+  ],
+  "at_biz_dir-tags": [],
+  "at_biz_dir-category": [
+   303
+  ]
+ },
+ {
+  "id": 9012,
+  "slug": "rafael-v-navarro",
+  "link": "https://philippinepsychiatricassociation.org/psychiatrist/rafael-v-navarro/",
+  "title": {
+   "rendered": "Rafael V. Navarro"
+  },
+  "modified": "2025-04-04T09:00:00",
+  "content": {
+   "rendered": "",
+   "protected": false
+  },
+  "at_biz_dir-location": [
+   110
+  ],
+  "at_biz_dir-tags": [],
+  "at_biz_dir-category": [
+   301
+  ]
+ }
+]

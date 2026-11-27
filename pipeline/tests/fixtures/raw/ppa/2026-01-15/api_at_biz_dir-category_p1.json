@@ -1,0 +1,22 @@
+[
+ {
+  "id": 301,
+  "name": "Fellow"
+ },
+ {
+  "id": 302,
+  "name": "Life Fellow"
+ },
+ {
+  "id": 303,
+  "name": "Diplomate"
+ },
+ {
+  "id": 304,
+  "name": "Associate"
+ },
+ {
+  "id": 305,
+  "name": "Regular"
+ }
+]

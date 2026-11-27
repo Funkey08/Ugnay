@@ -1,0 +1,131 @@
+[
+ {
+  "id": 7001,
+  "slug": "juan-s-dela-cruz-m-d",
+  "link": "https://www.breakyourstigma.com/directory/listing/juan-s-dela-cruz-m-d/",
+  "title": {
+   "rendered": "Juan S. Dela Cruz, M.D."
+  },
+  "modified": "2021-03-01T08:00:00",
+  "class_list": [
+   "post-7001",
+   "bys_director_dir_ltg",
+   "type-bys_director_dir_ltg",
+   "status-publish",
+   "hentry",
+   "bys_director_dir_cat-psychiatrists-individual-practice",
+   "bys_director_dir_tag-adults",
+   "bys_director_loc_loc-quezon-city"
+  ]
+ },
+ {
+  "id": 7002,
+  "slug": "ligaya-bautista-md",
+  "link": "https://www.breakyourstigma.com/directory/listing/ligaya-bautista-md/",
+  "title": {
+   "rendered": "Ligaya Bautista, MD"
+  },
+  "modified": "2021-03-01T08:00:00",
+  "class_list": [
+   "post-7002",
+   "bys_director_dir_ltg",
+   "type-bys_director_dir_ltg",
+   "status-publish",
+   "hentry",
+   "bys_director_dir_cat-psychiatrists-individual-practice",
+   "bys_director_dir_tag-child-and-adolescent",
+   "bys_director_loc_loc-davao"
+  ]
+ },
+ {
+  "id": 7003,
+  "slug": "ana-liza-s-bautista",
+  "link": "https://www.breakyourstigma.com/directory/listing/ana-liza-s-bautista/",
+  "title": {
+   "rendered": "Ana Liza S. Bautista"
+  },
+  "modified": "2021-03-01T08:00:00",
+  "class_list": [
+   "post-7003",
+   "bys_director_dir_ltg",
+   "type-bys_director_dir_ltg",
+   "status-publish",
+   "hentry",
+   "bys_director_dir_cat-psychologists-individual-practice",
+   "bys_director_dir_tag-couples",
+   "bys_director_loc_loc-pasig"
+  ]
+ },
+ {
+  "id": 7004,
+  "slug": "isip-at-puso-psychological-services",
+  "link": "https://www.breakyourstigma.com/directory/listing/isip-at-puso-psychological-services/",
+  "title": {
+   "rendered": "Isip at Puso Psychological Services"
+  },
+  "modified": "2021-03-01T08:00:00",
+  "class_list": [
+   "post-7004",
+   "bys_director_dir_ltg",
+   "type-bys_director_dir_ltg",
+   "status-publish",
+   "hentry",
+   "bys_director_dir_cat-psychologists-groups",
+   "bys_director_loc_loc-mandaluyong"
+  ]
+ },
+ {
+  "id": 7005,
+  "slug": "bayanihan-general-hospital",
+  "link": "https://www.breakyourstigma.com/directory/listing/bayanihan-general-hospital/",
+  "title": {
+   "rendered": "Bayanihan General Hospital"
+  },
+  "modified": "2021-03-01T08:00:00",
+  "class_list": [
+   "post-7005",
+   "bys_director_dir_ltg",
+   "type-bys_director_dir_ltg",
+   "status-publish",
+   "hentry",
+   "bys_director_dir_cat-psychiatry-hospitals",
+   "bys_director_loc_loc-quezon-city"
+  ]
+ },
+ {
+  "id": 7006,
+  "slug": "ramon-villanueva",
+  "link": "https://www.breakyourstigma.com/directory/listing/ramon-villanueva/",
+  "title": {
+   "rendered": "Ramon Villanueva"
+  },
+  "modified": "2021-03-01T08:00:00",
+  "class_list": [
+   "post-7006",
+   "bys_director_dir_ltg",
+   "type-bys_director_dir_ltg",
+   "status-publish",
+   "hentry",
+   "bys_director_dir_cat-psychiatrists-individual-practice",
+   "bys_director_loc_loc-cebu"
+  ]
+ },
+ {
+  "id": 7007,
+  "slug": "paolo-ramos-md",
+  "link": "https://www.breakyourstigma.com/directory/listing/paolo-ramos-md/",
+  "title": {
+   "rendered": "Paolo Ramos, MD"
+  },
+  "modified": "2021-03-01T08:00:00",
+  "class_list": [
+   "post-7007",
+   "bys_director_dir_ltg",
+   "type-bys_director_dir_ltg",
+   "status-publish",
+   "hentry",
+   "bys_director_dir_cat-psychiatrists-individual-practice",
+   "bys_director_loc_loc-iloilo"
+  ]
+ }
+]
