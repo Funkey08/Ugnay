@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { BrowserRouter, Link, NavLink, Outlet, Route, Routes, useLocation } from "react-router-dom";
 import { useEffect } from "react";
 import { I18nProvider, TAGALOG_IS_DRAFT, useI18n } from "./i18n";
@@ -13,6 +14,7 @@ import { Guide } from "./pages/Guide";
 import { Navigator } from "./pages/Navigator";
 import { NotFound } from "./pages/NotFound";
 
+const Review = lazy(() => import("./review/Review"));
 
 function LangToggle() {
   const { lang, setLang, t } = useI18n();
@@ -108,6 +110,14 @@ export default function App() {
               <Route path="crisis" element={<Crisis />} />
               <Route path="about" element={<About />} />
               <Route path="talk-to-a-person" element={<Navigator />} />
+              <Route
+                path="review/*"
+                element={
+                  <Suspense fallback={<p role="status">Loading</p>}>
+                    <Review />
+                  </Suspense>
+                }
+              />
               <Route path="*" element={<NotFound />} />
             </Route>
           </Routes>
