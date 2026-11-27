@@ -64,3 +64,24 @@ One entry per non-obvious choice. Newest at the bottom. Format: date, decision, 
 ## 2026-11-27: Sample names say the profession
 - **Decision:** The 15 samples are named "Sample Therapist", "Sample Psychologist" or "Sample Psychiatrist" plus a letter (A to O), instead of "Sample Therapist A" to "Sample Therapist O" as the build contract suggested.
 - **Reason:** A psychiatrist called "Sample Therapist D" would be confusing next to the profession filters and the guide's suggestions. Every name still starts with "Sample", and every sample carries the "Sample listing" badge.
+
+## 2026-11-27: A warm visual identity drawn from the flag
+- **Decision:** The logo and colours come from the Philippine flag (blue, red, the gold eight-rayed sun) combined with a heart for care. Blue marks actions, gold is the warm accent, and red is reserved for crisis help so it keeps its meaning. Cream backgrounds replace pure white.
+- **Reason:** The audience should recognise the site as theirs at a glance, and a mental health service should feel calm rather than clinical or alarming.
+
+## 2026-11-27: Bundled fonts and icons
+- **Decision:** Fraunces and Plus Jakarta Sans come from the @fontsource packages and lucide-react supplies icons, all bundled at build time.
+- **Reason:** A font service would see every visitor's address, which the privacy promise rules out. Icons always sit beside a text label, so they help scanning without carrying meaning alone.
+
+## 2026-11-27: A quieter crisis bar
+- **Decision:** The crisis message stays on every page, as the build contract requires, but as a slim rose bar with small buttons instead of a dark red band. On phones it shows "Need help now?" with the three buttons, and the full sentence stays available to screen readers. The Crisis page and Help me choose keep their strong red call buttons.
+- **Reason:** A loud band on every page reads as an alarm to visitors who are not in crisis. Help stays one tap away.
+
+## 2026-11-27: Motion that respects reduced motion
+- **Decision:** Pages, cards, filter groups and guide questions animate briefly (under half a second). Under `prefers-reduced-motion` every animation and transition is cut to nothing, and Playwright runs with reduced motion.
+- **Reason:** Motion makes changes easier to follow, but it must never slow anyone down or make anyone unwell, and accessibility checks must not catch an element halfway through a fade.
+
+## 2026-11-27: Greetings on the home page
+- **Decision:** The home page shows "hello" or "good day" in seven languages the directory covers (Tagalog, Ilocano, Cebuano, Kapampangan, Waray, Bikol, English) as decoration, each tagged with its language.
+- **Reason:** It says "your language is welcome here" without a paragraph. The greetings are common phrases, but like the Tagalog interface text they should be checked by native speakers before launch.
+

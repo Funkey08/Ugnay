@@ -1,3 +1,5 @@
+<p align="center"><img src="web/public/brand/ugnay-lockup.svg" alt="Ugnay" width="320"></p>
+
 # Ugnay
 
 Ugnay (Tagalog for "connection") is an early prototype of a mental health directory that helps Filipinos living in the United States find psychiatrists, psychologists, counselors, clinics, support groups and crisis lines that speak their language: Tagalog, Taglish, Ilocano, Cebuano, Hiligaynon, Kapampangan, Waray, Chavacano, Filipino Sign Language, American Sign Language, English and more.
@@ -65,13 +67,24 @@ Steps 4 to 7 are the same, each in its own PowerShell window: `npm run emulators
 
 `ugnay --help` lists every command: `collect`, `build`, `seed`, `demo`, `run-all`, `report`, `export`, `vocab`, `make-reviewer`, `status` and `reference`. The pipeline refuses to write anywhere but a reachable emulator with a `demo-` project ID.
 
+## Look and feel
+
+The site aims to feel warm and calm while staying practical. Everything below lives in `web/src/styles.css` (design tokens at the top) and `web/src/components/Brand.tsx`.
+
+- **Logo.** Two hands in the blue and red of the Philippine flag curve up from one point into a heart and hold the flag's golden eight-rayed sun: care first, then connection ("ugnay"). `scripts/brand/build_logo.py` generates every file in `web/public/brand/` (colour, white and one-ink marks, an app icon, lockups with the outlined wordmark) and the favicon.
+- **Colour.** Cream paper, the flag's blue for actions, its gold as the warm accent, and its red kept for crisis help. All text meets WCAG AA contrast.
+- **Type.** Fraunces (a soft serif) for headings and Plus Jakarta Sans for text, bundled with the app so no font service sees visitors.
+- **Icons.** lucide-react, always next to a text label and hidden from screen readers. The language switch and the Resources and Crisis pages use small drawn US and Philippine flags (Windows does not show flag emoji).
+- **Motion.** Pages fade in, result cards rise in one after another when filters change, filter groups fold open smoothly, and Help me choose slides between questions. All of it stops when the visitor's device asks for reduced motion, and the end-to-end tests run that way.
+- **Crisis help.** A slim bar on every page with call and text buttons for 988 and 911; on phones it shrinks to one line while screen readers still get the full message.
+
 ## Tests
 
 ```bash
 cd pipeline && pytest                      # 53 offline tests on synthetic fixtures: parsers, normalizers, matching, the full build
 cd web && npm test                         # 42 unit tests: search and filters, guide rules, time zones, fees, strings
 cd web && npm run test:rules               # 15 security rules tests (needs the emulators running)
-cd web && npm run test:e2e                 # 18 Playwright tests with axe accessibility checks (needs the emulators)
+cd web && npm run test:e2e                 # 20 Playwright tests with axe accessibility checks (needs the emulators)
 cd web && npm run typecheck
 ```
 
